@@ -27,3 +27,4 @@ Thumbs.db
 *.db-shm
 *.db-wal
 src/backend/Fregues.Api/wwwroot/
+src/frontend/dist/
