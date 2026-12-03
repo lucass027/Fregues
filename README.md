@@ -5,7 +5,7 @@ Assistente de pedidos com IA para mercadinhos de bairro. O cliente pede conversa
 Projeto Integrador IV — Aplicações de Inteligência Artificial · FAESA · 2026/2
 Professor: M.Sc. Howard Cruz Roatti
 
-**URL pública:** a publicar (ver [docs/deploy.md](docs/deploy.md)) · **Painel do lojista:** `<URL>/painel`
+**URL pública:** https://fregues-niaw.onrender.com · **Painel do lojista:** https://fregues-niaw.onrender.com/painel
 
 ## Problema
 
