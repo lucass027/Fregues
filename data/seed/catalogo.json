@@ -1,0 +1,2502 @@
+[
+  {
+    "id": 1,
+    "nome": "Arroz Branco Tipo 1 Tio João 1 kg",
+    "marca": "Tio João",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 7.49,
+    "estoque": 35,
+    "apelidos": [
+      "arroz"
+    ]
+  },
+  {
+    "id": 2,
+    "nome": "Arroz Branco Tipo 1 Tio João 5 kg",
+    "marca": "Tio João",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 31.9,
+    "estoque": 44,
+    "apelidos": [
+      "arroz"
+    ]
+  },
+  {
+    "id": 3,
+    "nome": "Arroz Branco Tipo 1 Camil 1 kg",
+    "marca": "Camil",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 6.89,
+    "estoque": 9,
+    "apelidos": [
+      "arroz"
+    ]
+  },
+  {
+    "id": 4,
+    "nome": "Arroz Branco Tipo 1 Camil 5 kg",
+    "marca": "Camil",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 28.9,
+    "estoque": 60,
+    "apelidos": [
+      "arroz"
+    ]
+  },
+  {
+    "id": 5,
+    "nome": "Arroz Branco Tipo 1 Prato Fino 5 kg",
+    "marca": "Prato Fino",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 33.5,
+    "estoque": 38,
+    "apelidos": [
+      "arroz"
+    ]
+  },
+  {
+    "id": 6,
+    "nome": "Arroz Integral Tio João 1 kg",
+    "marca": "Tio João",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 9.29,
+    "estoque": 39,
+    "apelidos": [
+      "arroz integral"
+    ]
+  },
+  {
+    "id": 7,
+    "nome": "Arroz Integral Camil 1 kg",
+    "marca": "Camil",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 8.59,
+    "estoque": 49,
+    "apelidos": [
+      "arroz integral"
+    ]
+  },
+  {
+    "id": 8,
+    "nome": "Arroz Parboilizado Tio João 1 kg",
+    "marca": "Tio João",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 7.99,
+    "estoque": 34,
+    "apelidos": [
+      "arroz parbo"
+    ]
+  },
+  {
+    "id": 9,
+    "nome": "Arroz Parboilizado Camil 5 kg",
+    "marca": "Camil",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 29.9,
+    "estoque": 40,
+    "apelidos": [
+      "arroz parbo"
+    ]
+  },
+  {
+    "id": 10,
+    "nome": "Feijão Carioca Camil 1 kg",
+    "marca": "Camil",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 8.99,
+    "estoque": 3,
+    "apelidos": [
+      "feijão",
+      "feijao"
+    ]
+  },
+  {
+    "id": 11,
+    "nome": "Feijão Carioca Kicaldo 1 kg",
+    "marca": "Kicaldo",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 8.49,
+    "estoque": 10,
+    "apelidos": [
+      "feijão",
+      "feijao"
+    ]
+  },
+  {
+    "id": 12,
+    "nome": "Feijão Carioca Broto Legal 1 kg",
+    "marca": "Broto Legal",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 7.99,
+    "estoque": 9,
+    "apelidos": [
+      "feijão",
+      "feijao"
+    ]
+  },
+  {
+    "id": 13,
+    "nome": "Feijão Preto Camil 1 kg",
+    "marca": "Camil",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 9.49,
+    "estoque": 55,
+    "apelidos": [
+      "feijão preto"
+    ]
+  },
+  {
+    "id": 14,
+    "nome": "Feijão Preto Kicaldo 1 kg",
+    "marca": "Kicaldo",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 8.79,
+    "estoque": 34,
+    "apelidos": [
+      "feijão preto"
+    ]
+  },
+  {
+    "id": 15,
+    "nome": "Açúcar Refinado União 1 kg",
+    "marca": "União",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 5.49,
+    "estoque": 16,
+    "apelidos": [
+      "açúcar",
+      "acucar"
+    ]
+  },
+  {
+    "id": 16,
+    "nome": "Açúcar Refinado União 5 kg",
+    "marca": "União",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 24.9,
+    "estoque": 25,
+    "apelidos": [
+      "açúcar",
+      "acucar"
+    ]
+  },
+  {
+    "id": 17,
+    "nome": "Açúcar Refinado Caravelas 1 kg",
+    "marca": "Caravelas",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 4.99,
+    "estoque": 25,
+    "apelidos": [
+      "açúcar",
+      "acucar"
+    ]
+  },
+  {
+    "id": 18,
+    "nome": "Açúcar Cristal Caravelas 2 kg",
+    "marca": "Caravelas",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 8.99,
+    "estoque": 50,
+    "apelidos": [
+      "açúcar cristal"
+    ]
+  },
+  {
+    "id": 19,
+    "nome": "Açúcar Cristal União 5 kg",
+    "marca": "União",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 22.9,
+    "estoque": 7,
+    "apelidos": [
+      "açúcar cristal"
+    ]
+  },
+  {
+    "id": 20,
+    "nome": "Café Torrado e Moído Pilão 500 g",
+    "marca": "Pilão",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 21.9,
+    "estoque": 8,
+    "apelidos": [
+      "café",
+      "pó de café",
+      "po de cafe"
+    ]
+  },
+  {
+    "id": 21,
+    "nome": "Café Torrado e Moído Pilão 250 g",
+    "marca": "Pilão",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 11.49,
+    "estoque": 21,
+    "apelidos": [
+      "café",
+      "pó de café",
+      "po de cafe"
+    ]
+  },
+  {
+    "id": 22,
+    "nome": "Café Torrado e Moído Melitta 500 g",
+    "marca": "Melitta",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 22.49,
+    "estoque": 12,
+    "apelidos": [
+      "café",
+      "pó de café",
+      "po de cafe"
+    ]
+  },
+  {
+    "id": 23,
+    "nome": "Café Torrado e Moído 3 Corações 500 g",
+    "marca": "3 Corações",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 20.9,
+    "estoque": 48,
+    "apelidos": [
+      "café",
+      "pó de café",
+      "po de cafe"
+    ]
+  },
+  {
+    "id": 24,
+    "nome": "Café Torrado e Moído 3 Corações 250 g",
+    "marca": "3 Corações",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 10.99,
+    "estoque": 22,
+    "apelidos": [
+      "café",
+      "pó de café",
+      "po de cafe"
+    ]
+  },
+  {
+    "id": 25,
+    "nome": "Óleo de Soja Liza 900 ml",
+    "marca": "Liza",
+    "categoria": "Mercearia",
+    "unidade": "garrafa",
+    "preco": 7.99,
+    "estoque": 0,
+    "apelidos": [
+      "óleo",
+      "oleo"
+    ]
+  },
+  {
+    "id": 26,
+    "nome": "Óleo de Soja Soya 900 ml",
+    "marca": "Soya",
+    "categoria": "Mercearia",
+    "unidade": "garrafa",
+    "preco": 7.49,
+    "estoque": 26,
+    "apelidos": [
+      "óleo",
+      "oleo"
+    ]
+  },
+  {
+    "id": 27,
+    "nome": "Azeite Extravirgem Gallo 500 ml",
+    "marca": "Gallo",
+    "categoria": "Mercearia",
+    "unidade": "garrafa",
+    "preco": 39.9,
+    "estoque": 8,
+    "apelidos": [
+      "azeite"
+    ]
+  },
+  {
+    "id": 28,
+    "nome": "Azeite Extravirgem Andorinha 500 ml",
+    "marca": "Andorinha",
+    "categoria": "Mercearia",
+    "unidade": "garrafa",
+    "preco": 34.9,
+    "estoque": 40,
+    "apelidos": [
+      "azeite"
+    ]
+  },
+  {
+    "id": 29,
+    "nome": "Sal Refinado Cisne 1 kg",
+    "marca": "Cisne",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 3.49,
+    "estoque": 58,
+    "apelidos": [
+      "sal"
+    ]
+  },
+  {
+    "id": 30,
+    "nome": "Sal Refinado Lebre 1 kg",
+    "marca": "Lebre",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 2.89,
+    "estoque": 35,
+    "apelidos": [
+      "sal"
+    ]
+  },
+  {
+    "id": 31,
+    "nome": "Macarrão Espaguete Renata 500 g",
+    "marca": "Renata",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 5.29,
+    "estoque": 58,
+    "apelidos": [
+      "macarrão",
+      "massa",
+      "espaguete"
+    ]
+  },
+  {
+    "id": 32,
+    "nome": "Macarrão Espaguete Adria 500 g",
+    "marca": "Adria",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 4.99,
+    "estoque": 34,
+    "apelidos": [
+      "macarrão",
+      "massa",
+      "espaguete"
+    ]
+  },
+  {
+    "id": 33,
+    "nome": "Macarrão Espaguete Barilla 500 g",
+    "marca": "Barilla",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 8.49,
+    "estoque": 36,
+    "apelidos": [
+      "macarrão",
+      "massa",
+      "espaguete"
+    ]
+  },
+  {
+    "id": 34,
+    "nome": "Macarrão Parafuso Renata 500 g",
+    "marca": "Renata",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 5.29,
+    "estoque": 29,
+    "apelidos": [
+      "macarrão parafuso",
+      "massa parafuso"
+    ]
+  },
+  {
+    "id": 35,
+    "nome": "Macarrão Parafuso Adria 500 g",
+    "marca": "Adria",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 4.99,
+    "estoque": 33,
+    "apelidos": [
+      "macarrão parafuso",
+      "massa parafuso"
+    ]
+  },
+  {
+    "id": 36,
+    "nome": "Macarrão Instantâneo Galinha Nissin 85 g",
+    "marca": "Nissin",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 2.49,
+    "estoque": 54,
+    "apelidos": [
+      "miojo",
+      "lámen"
+    ]
+  },
+  {
+    "id": 37,
+    "nome": "Macarrão Instantâneo Galinha Maggi 85 g",
+    "marca": "Maggi",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 2.29,
+    "estoque": 0,
+    "apelidos": [
+      "miojo",
+      "lámen"
+    ]
+  },
+  {
+    "id": 38,
+    "nome": "Macarrão Instantâneo Carne Nissin 85 g",
+    "marca": "Nissin",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 2.49,
+    "estoque": 11,
+    "apelidos": [
+      "miojo de carne"
+    ]
+  },
+  {
+    "id": 39,
+    "nome": "Farinha de Trigo Dona Benta 1 kg",
+    "marca": "Dona Benta",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 6.49,
+    "estoque": 48,
+    "apelidos": [
+      "farinha de trigo",
+      "trigo"
+    ]
+  },
+  {
+    "id": 40,
+    "nome": "Farinha de Trigo Rosa Branca 1 kg",
+    "marca": "Rosa Branca",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 5.79,
+    "estoque": 45,
+    "apelidos": [
+      "farinha de trigo",
+      "trigo"
+    ]
+  },
+  {
+    "id": 41,
+    "nome": "Farinha de Mandioca Yoki 500 g",
+    "marca": "Yoki",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 6.99,
+    "estoque": 42,
+    "apelidos": [
+      "farinha",
+      "farofa"
+    ]
+  },
+  {
+    "id": 42,
+    "nome": "Farinha de Mandioca Pinduca 1 kg",
+    "marca": "Pinduca",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 9.49,
+    "estoque": 12,
+    "apelidos": [
+      "farinha",
+      "farofa"
+    ]
+  },
+  {
+    "id": 43,
+    "nome": "Fubá Mimoso Yoki 500 g",
+    "marca": "Yoki",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 4.29,
+    "estoque": 17,
+    "apelidos": [
+      "fubá",
+      "fuba"
+    ]
+  },
+  {
+    "id": 44,
+    "nome": "Molho de Tomate Tradicional Pomarola 300 g",
+    "marca": "Pomarola",
+    "categoria": "Mercearia",
+    "unidade": "sachê",
+    "preco": 3.79,
+    "estoque": 10,
+    "apelidos": [
+      "molho de tomate",
+      "molho"
+    ]
+  },
+  {
+    "id": 45,
+    "nome": "Molho de Tomate Tradicional Fugini 300 g",
+    "marca": "Fugini",
+    "categoria": "Mercearia",
+    "unidade": "sachê",
+    "preco": 2.99,
+    "estoque": 32,
+    "apelidos": [
+      "molho de tomate",
+      "molho"
+    ]
+  },
+  {
+    "id": 46,
+    "nome": "Molho de Tomate Tradicional Quero 300 g",
+    "marca": "Quero",
+    "categoria": "Mercearia",
+    "unidade": "sachê",
+    "preco": 2.89,
+    "estoque": 48,
+    "apelidos": [
+      "molho de tomate",
+      "molho"
+    ]
+  },
+  {
+    "id": 47,
+    "nome": "Extrato de Tomate Elefante 130 g",
+    "marca": "Elefante",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 4.49,
+    "estoque": 37,
+    "apelidos": [
+      "extrato"
+    ]
+  },
+  {
+    "id": 48,
+    "nome": "Leite Condensado Moça 395 g",
+    "marca": "Moça",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 8.99,
+    "estoque": 28,
+    "apelidos": [
+      "leite condensado"
+    ]
+  },
+  {
+    "id": 49,
+    "nome": "Leite Condensado Italac 395 g",
+    "marca": "Italac",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 6.49,
+    "estoque": 22,
+    "apelidos": [
+      "leite condensado"
+    ]
+  },
+  {
+    "id": 50,
+    "nome": "Creme de Leite Nestlé 200 g",
+    "marca": "Nestlé",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 4.79,
+    "estoque": 44,
+    "apelidos": [
+      "creme de leite"
+    ]
+  },
+  {
+    "id": 51,
+    "nome": "Creme de Leite Italac 200 g",
+    "marca": "Italac",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 3.49,
+    "estoque": 33,
+    "apelidos": [
+      "creme de leite"
+    ]
+  },
+  {
+    "id": 52,
+    "nome": "Milho Verde em Conserva Quero 170 g",
+    "marca": "Quero",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 4.29,
+    "estoque": 28,
+    "apelidos": [
+      "milho",
+      "milho de lata"
+    ]
+  },
+  {
+    "id": 53,
+    "nome": "Milho Verde em Conserva Predilecta 170 g",
+    "marca": "Predilecta",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 3.99,
+    "estoque": 21,
+    "apelidos": [
+      "milho",
+      "milho de lata"
+    ]
+  },
+  {
+    "id": 54,
+    "nome": "Ervilha em Conserva Quero 170 g",
+    "marca": "Quero",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 4.29,
+    "estoque": 3,
+    "apelidos": [
+      "ervilha"
+    ]
+  },
+  {
+    "id": 55,
+    "nome": "Sardinha em Óleo Gomes da Costa 125 g",
+    "marca": "Gomes da Costa",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 6.99,
+    "estoque": 0,
+    "apelidos": [
+      "sardinha"
+    ]
+  },
+  {
+    "id": 56,
+    "nome": "Sardinha em Óleo Coqueiro 125 g",
+    "marca": "Coqueiro",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 6.49,
+    "estoque": 41,
+    "apelidos": [
+      "sardinha"
+    ]
+  },
+  {
+    "id": 57,
+    "nome": "Atum Ralado Gomes da Costa 170 g",
+    "marca": "Gomes da Costa",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 9.99,
+    "estoque": 54,
+    "apelidos": [
+      "atum"
+    ]
+  },
+  {
+    "id": 58,
+    "nome": "Atum Ralado Coqueiro 170 g",
+    "marca": "Coqueiro",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 9.49,
+    "estoque": 34,
+    "apelidos": [
+      "atum"
+    ]
+  },
+  {
+    "id": 59,
+    "nome": "Biscoito Cream Cracker Vitarella 350 g",
+    "marca": "Vitarella",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 5.49,
+    "estoque": 15,
+    "apelidos": [
+      "bolacha de água e sal",
+      "biscoito de sal",
+      "cream cracker"
+    ]
+  },
+  {
+    "id": 60,
+    "nome": "Biscoito Cream Cracker Mabel 400 g",
+    "marca": "Mabel",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 5.99,
+    "estoque": 34,
+    "apelidos": [
+      "bolacha de água e sal",
+      "biscoito de sal",
+      "cream cracker"
+    ]
+  },
+  {
+    "id": 61,
+    "nome": "Biscoito Maisena Vitarella 350 g",
+    "marca": "Vitarella",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 4.99,
+    "estoque": 52,
+    "apelidos": [
+      "bolacha maisena",
+      "maisena"
+    ]
+  },
+  {
+    "id": 62,
+    "nome": "Biscoito Maisena Piraquê 200 g",
+    "marca": "Piraquê",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 4.49,
+    "estoque": 54,
+    "apelidos": [
+      "bolacha maisena",
+      "maisena"
+    ]
+  },
+  {
+    "id": 63,
+    "nome": "Biscoito Recheado Chocolate Oreo 90 g",
+    "marca": "Oreo",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 3.99,
+    "estoque": 45,
+    "apelidos": [
+      "bolacha recheada",
+      "biscoito recheado"
+    ]
+  },
+  {
+    "id": 64,
+    "nome": "Biscoito Recheado Chocolate Passatempo 130 g",
+    "marca": "Passatempo",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 3.49,
+    "estoque": 56,
+    "apelidos": [
+      "bolacha recheada",
+      "biscoito recheado"
+    ]
+  },
+  {
+    "id": 65,
+    "nome": "Biscoito Recheado Chocolate Trakinas 126 g",
+    "marca": "Trakinas",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 3.29,
+    "estoque": 32,
+    "apelidos": [
+      "bolacha recheada",
+      "biscoito recheado"
+    ]
+  },
+  {
+    "id": 66,
+    "nome": "Achocolatado em Pó Nescau 400 g",
+    "marca": "Nescau",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 9.99,
+    "estoque": 9,
+    "apelidos": [
+      "achocolatado",
+      "chocolate em pó"
+    ]
+  },
+  {
+    "id": 67,
+    "nome": "Achocolatado em Pó Toddy 400 g",
+    "marca": "Toddy",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 9.49,
+    "estoque": 48,
+    "apelidos": [
+      "achocolatado",
+      "chocolate em pó"
+    ]
+  },
+  {
+    "id": 68,
+    "nome": "Aveia em Flocos Quaker 200 g",
+    "marca": "Quaker",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 6.49,
+    "estoque": 35,
+    "apelidos": [
+      "aveia"
+    ]
+  },
+  {
+    "id": 69,
+    "nome": "Gelatina Morango Royal 25 g",
+    "marca": "Royal",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 2.29,
+    "estoque": 14,
+    "apelidos": [
+      "gelatina"
+    ]
+  },
+  {
+    "id": 70,
+    "nome": "Gelatina Morango Dr. Oetker 20 g",
+    "marca": "Dr. Oetker",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 1.99,
+    "estoque": 56,
+    "apelidos": [
+      "gelatina"
+    ]
+  },
+  {
+    "id": 71,
+    "nome": "Gelatina Uva Royal 25 g",
+    "marca": "Royal",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 2.29,
+    "estoque": 7,
+    "apelidos": [
+      "gelatina de uva"
+    ]
+  },
+  {
+    "id": 72,
+    "nome": "Maionese Hellmann's 500 g",
+    "marca": "Hellmann's",
+    "categoria": "Mercearia",
+    "unidade": "pote",
+    "preco": 12.99,
+    "estoque": 60,
+    "apelidos": [
+      "maionese"
+    ]
+  },
+  {
+    "id": 73,
+    "nome": "Maionese Heinz 400 g",
+    "marca": "Heinz",
+    "categoria": "Mercearia",
+    "unidade": "pote",
+    "preco": 10.99,
+    "estoque": 9,
+    "apelidos": [
+      "maionese"
+    ]
+  },
+  {
+    "id": 74,
+    "nome": "Ketchup Heinz 397 g",
+    "marca": "Heinz",
+    "categoria": "Mercearia",
+    "unidade": "frasco",
+    "preco": 11.49,
+    "estoque": 57,
+    "apelidos": [
+      "ketchup",
+      "catchup"
+    ]
+  },
+  {
+    "id": 75,
+    "nome": "Ketchup Hellmann's 380 g",
+    "marca": "Hellmann's",
+    "categoria": "Mercearia",
+    "unidade": "frasco",
+    "preco": 9.99,
+    "estoque": 31,
+    "apelidos": [
+      "ketchup",
+      "catchup"
+    ]
+  },
+  {
+    "id": 76,
+    "nome": "Vinagre de Álcool Castelo 750 ml",
+    "marca": "Castelo",
+    "categoria": "Mercearia",
+    "unidade": "garrafa",
+    "preco": 3.99,
+    "estoque": 8,
+    "apelidos": [
+      "vinagre"
+    ]
+  },
+  {
+    "id": 77,
+    "nome": "Tempero Completo Sazón 60 g",
+    "marca": "Sazón",
+    "categoria": "Mercearia",
+    "unidade": "pote",
+    "preco": 3.49,
+    "estoque": 0,
+    "apelidos": [
+      "tempero"
+    ]
+  },
+  {
+    "id": 78,
+    "nome": "Tempero Completo Kitano 300 g",
+    "marca": "Kitano",
+    "categoria": "Mercearia",
+    "unidade": "pote",
+    "preco": 6.99,
+    "estoque": 56,
+    "apelidos": [
+      "tempero"
+    ]
+  },
+  {
+    "id": 79,
+    "nome": "Caldo de Galinha Knorr 57 g",
+    "marca": "Knorr",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 2.99,
+    "estoque": 53,
+    "apelidos": [
+      "caldo",
+      "caldo de galinha"
+    ]
+  },
+  {
+    "id": 80,
+    "nome": "Caldo de Galinha Maggi 57 g",
+    "marca": "Maggi",
+    "categoria": "Mercearia",
+    "unidade": "caixa",
+    "preco": 2.79,
+    "estoque": 10,
+    "apelidos": [
+      "caldo",
+      "caldo de galinha"
+    ]
+  },
+  {
+    "id": 81,
+    "nome": "Pipoca de Micro-ondas Yoki 100 g",
+    "marca": "Yoki",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 3.79,
+    "estoque": 51,
+    "apelidos": [
+      "pipoca"
+    ]
+  },
+  {
+    "id": 82,
+    "nome": "Milho de Pipoca Yoki 500 g",
+    "marca": "Yoki",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 5.99,
+    "estoque": 20,
+    "apelidos": [
+      "milho de pipoca"
+    ]
+  },
+  {
+    "id": 83,
+    "nome": "Leite em Pó Integral Ninho 380 g",
+    "marca": "Ninho",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 19.9,
+    "estoque": 43,
+    "apelidos": [
+      "leite em pó"
+    ]
+  },
+  {
+    "id": 84,
+    "nome": "Leite em Pó Integral Itambé 400 g",
+    "marca": "Itambé",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 15.9,
+    "estoque": 3,
+    "apelidos": [
+      "leite em pó"
+    ]
+  },
+  {
+    "id": 85,
+    "nome": "Fermento em Pó Royal 100 g",
+    "marca": "Royal",
+    "categoria": "Mercearia",
+    "unidade": "lata",
+    "preco": 5.49,
+    "estoque": 40,
+    "apelidos": [
+      "fermento"
+    ]
+  },
+  {
+    "id": 86,
+    "nome": "Polvilho Doce Yoki 500 g",
+    "marca": "Yoki",
+    "categoria": "Mercearia",
+    "unidade": "pacote",
+    "preco": 7.49,
+    "estoque": 58,
+    "apelidos": [
+      "polvilho"
+    ]
+  },
+  {
+    "id": 87,
+    "nome": "Leite Integral UHT Italac 1 L",
+    "marca": "Italac",
+    "categoria": "Laticínios e Frios",
+    "unidade": "caixa",
+    "preco": 5.49,
+    "estoque": 49,
+    "apelidos": [
+      "leite",
+      "leite de caixinha"
+    ]
+  },
+  {
+    "id": 88,
+    "nome": "Leite Integral UHT Piracanjuba 1 L",
+    "marca": "Piracanjuba",
+    "categoria": "Laticínios e Frios",
+    "unidade": "caixa",
+    "preco": 5.79,
+    "estoque": 37,
+    "apelidos": [
+      "leite",
+      "leite de caixinha"
+    ]
+  },
+  {
+    "id": 89,
+    "nome": "Leite Integral UHT Parmalat 1 L",
+    "marca": "Parmalat",
+    "categoria": "Laticínios e Frios",
+    "unidade": "caixa",
+    "preco": 5.99,
+    "estoque": 40,
+    "apelidos": [
+      "leite",
+      "leite de caixinha"
+    ]
+  },
+  {
+    "id": 90,
+    "nome": "Leite Desnatado UHT Piracanjuba 1 L",
+    "marca": "Piracanjuba",
+    "categoria": "Laticínios e Frios",
+    "unidade": "caixa",
+    "preco": 5.99,
+    "estoque": 41,
+    "apelidos": [
+      "leite desnatado"
+    ]
+  },
+  {
+    "id": 91,
+    "nome": "Leite Desnatado UHT Italac 1 L",
+    "marca": "Italac",
+    "categoria": "Laticínios e Frios",
+    "unidade": "caixa",
+    "preco": 5.69,
+    "estoque": 35,
+    "apelidos": [
+      "leite desnatado"
+    ]
+  },
+  {
+    "id": 92,
+    "nome": "Manteiga com Sal Aviação 200 g",
+    "marca": "Aviação",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pote",
+    "preco": 14.9,
+    "estoque": 29,
+    "apelidos": [
+      "manteiga"
+    ]
+  },
+  {
+    "id": 93,
+    "nome": "Manteiga com Sal Itambé 200 g",
+    "marca": "Itambé",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pote",
+    "preco": 12.9,
+    "estoque": 11,
+    "apelidos": [
+      "manteiga"
+    ]
+  },
+  {
+    "id": 94,
+    "nome": "Margarina com Sal Qualy 500 g",
+    "marca": "Qualy",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pote",
+    "preco": 9.49,
+    "estoque": 40,
+    "apelidos": [
+      "margarina"
+    ]
+  },
+  {
+    "id": 95,
+    "nome": "Margarina com Sal Delícia 500 g",
+    "marca": "Delícia",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pote",
+    "preco": 7.99,
+    "estoque": 29,
+    "apelidos": [
+      "margarina"
+    ]
+  },
+  {
+    "id": 96,
+    "nome": "Queijo Muçarela Fatiado Tirolez 150 g",
+    "marca": "Tirolez",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pacote",
+    "preco": 9.99,
+    "estoque": 12,
+    "apelidos": [
+      "muçarela",
+      "mussarela",
+      "queijo"
+    ]
+  },
+  {
+    "id": 97,
+    "nome": "Queijo Muçarela Fatiado Sadia 150 g",
+    "marca": "Sadia",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pacote",
+    "preco": 10.49,
+    "estoque": 15,
+    "apelidos": [
+      "muçarela",
+      "mussarela",
+      "queijo"
+    ]
+  },
+  {
+    "id": 98,
+    "nome": "Presunto Cozido Fatiado Sadia 200 g",
+    "marca": "Sadia",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pacote",
+    "preco": 8.99,
+    "estoque": 9,
+    "apelidos": [
+      "presunto"
+    ]
+  },
+  {
+    "id": 99,
+    "nome": "Presunto Cozido Fatiado Perdigão 200 g",
+    "marca": "Perdigão",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pacote",
+    "preco": 8.49,
+    "estoque": 7,
+    "apelidos": [
+      "presunto"
+    ]
+  },
+  {
+    "id": 100,
+    "nome": "Iogurte Morango Danone 170 g",
+    "marca": "Danone",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pote",
+    "preco": 3.49,
+    "estoque": 0,
+    "apelidos": [
+      "iogurte"
+    ]
+  },
+  {
+    "id": 101,
+    "nome": "Iogurte Morango Nestlé 170 g",
+    "marca": "Nestlé",
+    "categoria": "Laticínios e Frios",
+    "unidade": "pote",
+    "preco": 3.29,
+    "estoque": 25,
+    "apelidos": [
+      "iogurte"
+    ]
+  },
+  {
+    "id": 102,
+    "nome": "Requeijão Cremoso Catupiry 200 g",
+    "marca": "Catupiry",
+    "categoria": "Laticínios e Frios",
+    "unidade": "copo",
+    "preco": 10.99,
+    "estoque": 4,
+    "apelidos": [
+      "requeijão",
+      "requeijao"
+    ]
+  },
+  {
+    "id": 103,
+    "nome": "Requeijão Cremoso Itambé 200 g",
+    "marca": "Itambé",
+    "categoria": "Laticínios e Frios",
+    "unidade": "copo",
+    "preco": 8.49,
+    "estoque": 0,
+    "apelidos": [
+      "requeijão",
+      "requeijao"
+    ]
+  },
+  {
+    "id": 104,
+    "nome": "Ovos Brancos Granja Mantiqueira 12 unidades",
+    "marca": "Granja Mantiqueira",
+    "categoria": "Laticínios e Frios",
+    "unidade": "bandeja",
+    "preco": 11.99,
+    "estoque": 46,
+    "apelidos": [
+      "ovo",
+      "ovos",
+      "dúzia de ovos"
+    ]
+  },
+  {
+    "id": 105,
+    "nome": "Ovos Brancos Granja Mantiqueira 30 unidades",
+    "marca": "Granja Mantiqueira",
+    "categoria": "Laticínios e Frios",
+    "unidade": "bandeja",
+    "preco": 26.9,
+    "estoque": 23,
+    "apelidos": [
+      "ovo",
+      "ovos",
+      "dúzia de ovos"
+    ]
+  },
+  {
+    "id": 106,
+    "nome": "Ovos Vermelhos Granja Mantiqueira 12 unidades",
+    "marca": "Granja Mantiqueira",
+    "categoria": "Laticínios e Frios",
+    "unidade": "bandeja",
+    "preco": 13.49,
+    "estoque": 34,
+    "apelidos": [
+      "ovo vermelho",
+      "ovo caipira"
+    ]
+  },
+  {
+    "id": 107,
+    "nome": "Coxa e Sobrecoxa de Frango Congelada Sadia 1 kg",
+    "marca": "Sadia",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 15.9,
+    "estoque": 39,
+    "apelidos": [
+      "frango",
+      "coxa de frango"
+    ]
+  },
+  {
+    "id": 108,
+    "nome": "Coxa e Sobrecoxa de Frango Congelada Seara 1 kg",
+    "marca": "Seara",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 14.9,
+    "estoque": 13,
+    "apelidos": [
+      "frango",
+      "coxa de frango"
+    ]
+  },
+  {
+    "id": 109,
+    "nome": "Filé de Peito de Frango Congelado Seara 1 kg",
+    "marca": "Seara",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 24.9,
+    "estoque": 36,
+    "apelidos": [
+      "peito de frango",
+      "filé de frango"
+    ]
+  },
+  {
+    "id": 110,
+    "nome": "Filé de Peito de Frango Congelado Sadia 1 kg",
+    "marca": "Sadia",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 25.9,
+    "estoque": 42,
+    "apelidos": [
+      "peito de frango",
+      "filé de frango"
+    ]
+  },
+  {
+    "id": 111,
+    "nome": "Linguiça Toscana Sadia 700 g",
+    "marca": "Sadia",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 19.9,
+    "estoque": 41,
+    "apelidos": [
+      "linguiça",
+      "linguica"
+    ]
+  },
+  {
+    "id": 112,
+    "nome": "Linguiça Toscana Perdigão 700 g",
+    "marca": "Perdigão",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 18.9,
+    "estoque": 48,
+    "apelidos": [
+      "linguiça",
+      "linguica"
+    ]
+  },
+  {
+    "id": 113,
+    "nome": "Salsicha Hot Dog Perdigão 500 g",
+    "marca": "Perdigão",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 9.99,
+    "estoque": 28,
+    "apelidos": [
+      "salsicha"
+    ]
+  },
+  {
+    "id": 114,
+    "nome": "Salsicha Hot Dog Sadia 500 g",
+    "marca": "Sadia",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 10.49,
+    "estoque": 0,
+    "apelidos": [
+      "salsicha"
+    ]
+  },
+  {
+    "id": 115,
+    "nome": "Hambúrguer Bovino Sadia 672 g",
+    "marca": "Sadia",
+    "categoria": "Carnes e Congelados",
+    "unidade": "caixa",
+    "preco": 22.9,
+    "estoque": 14,
+    "apelidos": [
+      "hambúrguer",
+      "hamburguer"
+    ]
+  },
+  {
+    "id": 116,
+    "nome": "Hambúrguer Bovino Seara 672 g",
+    "marca": "Seara",
+    "categoria": "Carnes e Congelados",
+    "unidade": "caixa",
+    "preco": 21.9,
+    "estoque": 0,
+    "apelidos": [
+      "hambúrguer",
+      "hamburguer"
+    ]
+  },
+  {
+    "id": 117,
+    "nome": "Carne Moída Bovina Friboi 500 g",
+    "marca": "Friboi",
+    "categoria": "Carnes e Congelados",
+    "unidade": "bandeja",
+    "preco": 21.9,
+    "estoque": 56,
+    "apelidos": [
+      "carne moída",
+      "carne moida"
+    ]
+  },
+  {
+    "id": 118,
+    "nome": "Empanado de Frango Sadia 300 g",
+    "marca": "Sadia",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 13.9,
+    "estoque": 0,
+    "apelidos": [
+      "nuggets",
+      "empanado"
+    ]
+  },
+  {
+    "id": 119,
+    "nome": "Empanado de Frango Seara 300 g",
+    "marca": "Seara",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 12.9,
+    "estoque": 44,
+    "apelidos": [
+      "nuggets",
+      "empanado"
+    ]
+  },
+  {
+    "id": 120,
+    "nome": "Pão de Queijo Congelado Forno de Minas 400 g",
+    "marca": "Forno de Minas",
+    "categoria": "Carnes e Congelados",
+    "unidade": "pacote",
+    "preco": 16.9,
+    "estoque": 48,
+    "apelidos": [
+      "pão de queijo"
+    ]
+  },
+  {
+    "id": 121,
+    "nome": "Lasanha Bolonhesa Congelada Sadia 600 g",
+    "marca": "Sadia",
+    "categoria": "Carnes e Congelados",
+    "unidade": "caixa",
+    "preco": 18.9,
+    "estoque": 4,
+    "apelidos": [
+      "lasanha"
+    ]
+  },
+  {
+    "id": 122,
+    "nome": "Lasanha Bolonhesa Congelada Seara 600 g",
+    "marca": "Seara",
+    "categoria": "Carnes e Congelados",
+    "unidade": "caixa",
+    "preco": 17.9,
+    "estoque": 36,
+    "apelidos": [
+      "lasanha"
+    ]
+  },
+  {
+    "id": 123,
+    "nome": "Refrigerante Cola Coca-Cola 2 L",
+    "marca": "Coca-Cola",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 11.99,
+    "estoque": 59,
+    "apelidos": [
+      "refri",
+      "refrigerante",
+      "refrigerante de cola"
+    ]
+  },
+  {
+    "id": 124,
+    "nome": "Refrigerante Cola Coca-Cola 350 ml",
+    "marca": "Coca-Cola",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 4.49,
+    "estoque": 11,
+    "apelidos": [
+      "refri",
+      "refrigerante",
+      "refrigerante de cola"
+    ]
+  },
+  {
+    "id": 125,
+    "nome": "Refrigerante Cola Pepsi 2 L",
+    "marca": "Pepsi",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 9.49,
+    "estoque": 57,
+    "apelidos": [
+      "refri",
+      "refrigerante",
+      "refrigerante de cola"
+    ]
+  },
+  {
+    "id": 126,
+    "nome": "Refrigerante Guaraná Antarctica 2 L",
+    "marca": "Antarctica",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 9.99,
+    "estoque": 20,
+    "apelidos": [
+      "guaraná",
+      "guarana",
+      "refri de guaraná"
+    ]
+  },
+  {
+    "id": 127,
+    "nome": "Refrigerante Guaraná Antarctica 350 ml",
+    "marca": "Antarctica",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 3.99,
+    "estoque": 29,
+    "apelidos": [
+      "guaraná",
+      "guarana",
+      "refri de guaraná"
+    ]
+  },
+  {
+    "id": 128,
+    "nome": "Refrigerante Guaraná Kuat 2 L",
+    "marca": "Kuat",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 7.99,
+    "estoque": 27,
+    "apelidos": [
+      "guaraná",
+      "guarana",
+      "refri de guaraná"
+    ]
+  },
+  {
+    "id": 129,
+    "nome": "Refrigerante Laranja Fanta 2 L",
+    "marca": "Fanta",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 9.49,
+    "estoque": 25,
+    "apelidos": [
+      "refri de laranja",
+      "refrigerante de laranja"
+    ]
+  },
+  {
+    "id": 130,
+    "nome": "Refrigerante Limão Sprite 2 L",
+    "marca": "Sprite",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 9.49,
+    "estoque": 32,
+    "apelidos": [
+      "refri de limão",
+      "refrigerante de limão"
+    ]
+  },
+  {
+    "id": 131,
+    "nome": "Água Mineral sem Gás Crystal 500 ml",
+    "marca": "Crystal",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 2.29,
+    "estoque": 52,
+    "apelidos": [
+      "água",
+      "agua"
+    ]
+  },
+  {
+    "id": 132,
+    "nome": "Água Mineral sem Gás Crystal 1,5 L",
+    "marca": "Crystal",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 3.99,
+    "estoque": 21,
+    "apelidos": [
+      "água",
+      "agua"
+    ]
+  },
+  {
+    "id": 133,
+    "nome": "Água Mineral sem Gás Indaiá 5 L",
+    "marca": "Indaiá",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 9.99,
+    "estoque": 23,
+    "apelidos": [
+      "água",
+      "agua"
+    ]
+  },
+  {
+    "id": 134,
+    "nome": "Água Mineral com Gás Crystal 500 ml",
+    "marca": "Crystal",
+    "categoria": "Bebidas",
+    "unidade": "garrafa",
+    "preco": 2.79,
+    "estoque": 31,
+    "apelidos": [
+      "água com gás"
+    ]
+  },
+  {
+    "id": 135,
+    "nome": "Suco Pronto Uva Del Valle 1 L",
+    "marca": "Del Valle",
+    "categoria": "Bebidas",
+    "unidade": "caixa",
+    "preco": 8.99,
+    "estoque": 53,
+    "apelidos": [
+      "suco de uva",
+      "suco"
+    ]
+  },
+  {
+    "id": 136,
+    "nome": "Suco Pronto Uva Maguary 1 L",
+    "marca": "Maguary",
+    "categoria": "Bebidas",
+    "unidade": "caixa",
+    "preco": 7.49,
+    "estoque": 20,
+    "apelidos": [
+      "suco de uva",
+      "suco"
+    ]
+  },
+  {
+    "id": 137,
+    "nome": "Suco Pronto Laranja Del Valle 1 L",
+    "marca": "Del Valle",
+    "categoria": "Bebidas",
+    "unidade": "caixa",
+    "preco": 8.99,
+    "estoque": 57,
+    "apelidos": [
+      "suco de laranja"
+    ]
+  },
+  {
+    "id": 138,
+    "nome": "Refresco em Pó Laranja Tang 18 g",
+    "marca": "Tang",
+    "categoria": "Bebidas",
+    "unidade": "sachê",
+    "preco": 1.49,
+    "estoque": 3,
+    "apelidos": [
+      "suco em pó",
+      "refresco"
+    ]
+  },
+  {
+    "id": 139,
+    "nome": "Cerveja Pilsen Lata Skol 350 ml",
+    "marca": "Skol",
+    "categoria": "Bebidas",
+    "unidade": "lata",
+    "preco": 3.99,
+    "estoque": 59,
+    "apelidos": [
+      "cerveja",
+      "latinha",
+      "breja"
+    ]
+  },
+  {
+    "id": 140,
+    "nome": "Cerveja Pilsen Lata Brahma 350 ml",
+    "marca": "Brahma",
+    "categoria": "Bebidas",
+    "unidade": "lata",
+    "preco": 4.29,
+    "estoque": 24,
+    "apelidos": [
+      "cerveja",
+      "latinha",
+      "breja"
+    ]
+  },
+  {
+    "id": 141,
+    "nome": "Cerveja Pilsen Lata Heineken 350 ml",
+    "marca": "Heineken",
+    "categoria": "Bebidas",
+    "unidade": "lata",
+    "preco": 5.99,
+    "estoque": 53,
+    "apelidos": [
+      "cerveja",
+      "latinha",
+      "breja"
+    ]
+  },
+  {
+    "id": 142,
+    "nome": "Pão de Forma Tradicional Pullman 480 g",
+    "marca": "Pullman",
+    "categoria": "Padaria",
+    "unidade": "pacote",
+    "preco": 9.49,
+    "estoque": 57,
+    "apelidos": [
+      "pão de forma",
+      "pao de forma"
+    ]
+  },
+  {
+    "id": 143,
+    "nome": "Pão de Forma Tradicional Wickbold 500 g",
+    "marca": "Wickbold",
+    "categoria": "Padaria",
+    "unidade": "pacote",
+    "preco": 10.49,
+    "estoque": 4,
+    "apelidos": [
+      "pão de forma",
+      "pao de forma"
+    ]
+  },
+  {
+    "id": 144,
+    "nome": "Pão de Forma Tradicional Seven Boys 450 g",
+    "marca": "Seven Boys",
+    "categoria": "Padaria",
+    "unidade": "pacote",
+    "preco": 8.49,
+    "estoque": 13,
+    "apelidos": [
+      "pão de forma",
+      "pao de forma"
+    ]
+  },
+  {
+    "id": 145,
+    "nome": "Pão Francês Padaria da Casa 50 g",
+    "marca": "Padaria da Casa",
+    "categoria": "Padaria",
+    "unidade": "unidade",
+    "preco": 0.89,
+    "estoque": 46,
+    "apelidos": [
+      "pão",
+      "pão de sal",
+      "pãozinho",
+      "cacetinho"
+    ]
+  },
+  {
+    "id": 146,
+    "nome": "Bisnaguinha Pullman 300 g",
+    "marca": "Pullman",
+    "categoria": "Padaria",
+    "unidade": "pacote",
+    "preco": 8.99,
+    "estoque": 37,
+    "apelidos": [
+      "bisnaguinha"
+    ]
+  },
+  {
+    "id": 147,
+    "nome": "Bisnaguinha Seven Boys 300 g",
+    "marca": "Seven Boys",
+    "categoria": "Padaria",
+    "unidade": "pacote",
+    "preco": 7.99,
+    "estoque": 42,
+    "apelidos": [
+      "bisnaguinha"
+    ]
+  },
+  {
+    "id": 148,
+    "nome": "Bolo Pronto Chocolate Bauducco 250 g",
+    "marca": "Bauducco",
+    "categoria": "Padaria",
+    "unidade": "unidade",
+    "preco": 9.99,
+    "estoque": 38,
+    "apelidos": [
+      "bolo"
+    ]
+  },
+  {
+    "id": 149,
+    "nome": "Torrada Tradicional Bauducco 142 g",
+    "marca": "Bauducco",
+    "categoria": "Padaria",
+    "unidade": "pacote",
+    "preco": 5.99,
+    "estoque": 49,
+    "apelidos": [
+      "torrada"
+    ]
+  },
+  {
+    "id": 150,
+    "nome": "Banana Prata",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 6.99,
+    "estoque": 21,
+    "apelidos": [
+      "banana"
+    ]
+  },
+  {
+    "id": 151,
+    "nome": "Maçã Gala",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 10.99,
+    "estoque": 45,
+    "apelidos": [
+      "maçã",
+      "maca"
+    ]
+  },
+  {
+    "id": 152,
+    "nome": "Laranja Pera",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 4.99,
+    "estoque": 9,
+    "apelidos": [
+      "laranja"
+    ]
+  },
+  {
+    "id": 153,
+    "nome": "Limão Tahiti",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 5.99,
+    "estoque": 9,
+    "apelidos": [
+      "limão",
+      "limao"
+    ]
+  },
+  {
+    "id": 154,
+    "nome": "Tomate",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 7.99,
+    "estoque": 13,
+    "apelidos": [
+      "tomate"
+    ]
+  },
+  {
+    "id": 155,
+    "nome": "Cebola",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 5.49,
+    "estoque": 6,
+    "apelidos": [
+      "cebola"
+    ]
+  },
+  {
+    "id": 156,
+    "nome": "Batata Inglesa",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 5.99,
+    "estoque": 49,
+    "apelidos": [
+      "batata"
+    ]
+  },
+  {
+    "id": 157,
+    "nome": "Cenoura",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "kg",
+    "preco": 4.99,
+    "estoque": 44,
+    "apelidos": [
+      "cenoura"
+    ]
+  },
+  {
+    "id": 158,
+    "nome": "Alho 200 g",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "pacote",
+    "preco": 6.49,
+    "estoque": 35,
+    "apelidos": [
+      "alho"
+    ]
+  },
+  {
+    "id": 159,
+    "nome": "Alface Crespa",
+    "marca": null,
+    "categoria": "Hortifruti",
+    "unidade": "unidade",
+    "preco": 3.49,
+    "estoque": 40,
+    "apelidos": [
+      "alface"
+    ]
+  },
+  {
+    "id": 160,
+    "nome": "Papel Higiênico Folha Dupla Neve 12 rolos",
+    "marca": "Neve",
+    "categoria": "Higiene",
+    "unidade": "pacote",
+    "preco": 24.9,
+    "estoque": 21,
+    "apelidos": [
+      "papel higiênico",
+      "papel",
+      "papel higienico"
+    ]
+  },
+  {
+    "id": 161,
+    "nome": "Papel Higiênico Folha Dupla Personal 4 rolos",
+    "marca": "Personal",
+    "categoria": "Higiene",
+    "unidade": "pacote",
+    "preco": 7.49,
+    "estoque": 13,
+    "apelidos": [
+      "papel higiênico",
+      "papel",
+      "papel higienico"
+    ]
+  },
+  {
+    "id": 162,
+    "nome": "Papel Higiênico Folha Dupla Mili 12 rolos",
+    "marca": "Mili",
+    "categoria": "Higiene",
+    "unidade": "pacote",
+    "preco": 19.9,
+    "estoque": 7,
+    "apelidos": [
+      "papel higiênico",
+      "papel",
+      "papel higienico"
+    ]
+  },
+  {
+    "id": 163,
+    "nome": "Sabonete em Barra Dove 90 g",
+    "marca": "Dove",
+    "categoria": "Higiene",
+    "unidade": "unidade",
+    "preco": 4.49,
+    "estoque": 0,
+    "apelidos": [
+      "sabonete"
+    ]
+  },
+  {
+    "id": 164,
+    "nome": "Sabonete em Barra Lux 85 g",
+    "marca": "Lux",
+    "categoria": "Higiene",
+    "unidade": "unidade",
+    "preco": 2.79,
+    "estoque": 60,
+    "apelidos": [
+      "sabonete"
+    ]
+  },
+  {
+    "id": 165,
+    "nome": "Sabonete em Barra Protex 85 g",
+    "marca": "Protex",
+    "categoria": "Higiene",
+    "unidade": "unidade",
+    "preco": 3.49,
+    "estoque": 29,
+    "apelidos": [
+      "sabonete"
+    ]
+  },
+  {
+    "id": 166,
+    "nome": "Creme Dental Colgate 90 g",
+    "marca": "Colgate",
+    "categoria": "Higiene",
+    "unidade": "tubo",
+    "preco": 4.99,
+    "estoque": 6,
+    "apelidos": [
+      "pasta de dente",
+      "creme dental"
+    ]
+  },
+  {
+    "id": 167,
+    "nome": "Creme Dental Sorriso 90 g",
+    "marca": "Sorriso",
+    "categoria": "Higiene",
+    "unidade": "tubo",
+    "preco": 3.49,
+    "estoque": 4,
+    "apelidos": [
+      "pasta de dente",
+      "creme dental"
+    ]
+  },
+  {
+    "id": 168,
+    "nome": "Escova Dental Colgate",
+    "marca": "Colgate",
+    "categoria": "Higiene",
+    "unidade": "unidade",
+    "preco": 6.99,
+    "estoque": 9,
+    "apelidos": [
+      "escova de dente"
+    ]
+  },
+  {
+    "id": 169,
+    "nome": "Escova Dental Oral-B",
+    "marca": "Oral-B",
+    "categoria": "Higiene",
+    "unidade": "unidade",
+    "preco": 8.99,
+    "estoque": 39,
+    "apelidos": [
+      "escova de dente"
+    ]
+  },
+  {
+    "id": 170,
+    "nome": "Shampoo Seda 325 ml",
+    "marca": "Seda",
+    "categoria": "Higiene",
+    "unidade": "frasco",
+    "preco": 11.99,
+    "estoque": 57,
+    "apelidos": [
+      "shampoo",
+      "xampu"
+    ]
+  },
+  {
+    "id": 171,
+    "nome": "Shampoo Elseve 200 ml",
+    "marca": "Elseve",
+    "categoria": "Higiene",
+    "unidade": "frasco",
+    "preco": 15.9,
+    "estoque": 52,
+    "apelidos": [
+      "shampoo",
+      "xampu"
+    ]
+  },
+  {
+    "id": 172,
+    "nome": "Condicionador Seda 325 ml",
+    "marca": "Seda",
+    "categoria": "Higiene",
+    "unidade": "frasco",
+    "preco": 12.99,
+    "estoque": 43,
+    "apelidos": [
+      "condicionador"
+    ]
+  },
+  {
+    "id": 173,
+    "nome": "Desodorante Aerosol Rexona 150 ml",
+    "marca": "Rexona",
+    "categoria": "Higiene",
+    "unidade": "frasco",
+    "preco": 15.9,
+    "estoque": 42,
+    "apelidos": [
+      "desodorante"
+    ]
+  },
+  {
+    "id": 174,
+    "nome": "Desodorante Aerosol Dove 150 ml",
+    "marca": "Dove",
+    "categoria": "Higiene",
+    "unidade": "frasco",
+    "preco": 17.9,
+    "estoque": 0,
+    "apelidos": [
+      "desodorante"
+    ]
+  },
+  {
+    "id": 175,
+    "nome": "Absorvente com Abas Always 8 unidades",
+    "marca": "Always",
+    "categoria": "Higiene",
+    "unidade": "pacote",
+    "preco": 6.99,
+    "estoque": 41,
+    "apelidos": [
+      "absorvente"
+    ]
+  },
+  {
+    "id": 176,
+    "nome": "Absorvente com Abas Intimus 8 unidades",
+    "marca": "Intimus",
+    "categoria": "Higiene",
+    "unidade": "pacote",
+    "preco": 6.49,
+    "estoque": 32,
+    "apelidos": [
+      "absorvente"
+    ]
+  },
+  {
+    "id": 177,
+    "nome": "Detergente Líquido Neutro Ypê 500 ml",
+    "marca": "Ypê",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 2.79,
+    "estoque": 46,
+    "apelidos": [
+      "detergente"
+    ]
+  },
+  {
+    "id": 178,
+    "nome": "Detergente Líquido Neutro Limpol 500 ml",
+    "marca": "Limpol",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 2.59,
+    "estoque": 46,
+    "apelidos": [
+      "detergente"
+    ]
+  },
+  {
+    "id": 179,
+    "nome": "Sabão em Pó Omo 800 g",
+    "marca": "Omo",
+    "categoria": "Limpeza",
+    "unidade": "caixa",
+    "preco": 18.9,
+    "estoque": 35,
+    "apelidos": [
+      "sabão em pó",
+      "sabao em po"
+    ]
+  },
+  {
+    "id": 180,
+    "nome": "Sabão em Pó Brilhante 800 g",
+    "marca": "Brilhante",
+    "categoria": "Limpeza",
+    "unidade": "caixa",
+    "preco": 13.9,
+    "estoque": 19,
+    "apelidos": [
+      "sabão em pó",
+      "sabao em po"
+    ]
+  },
+  {
+    "id": 181,
+    "nome": "Sabão em Pó Tixan Ypê 800 g",
+    "marca": "Tixan Ypê",
+    "categoria": "Limpeza",
+    "unidade": "caixa",
+    "preco": 11.9,
+    "estoque": 55,
+    "apelidos": [
+      "sabão em pó",
+      "sabao em po"
+    ]
+  },
+  {
+    "id": 182,
+    "nome": "Sabão Líquido para Roupas Omo 900 ml",
+    "marca": "Omo",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 22.9,
+    "estoque": 50,
+    "apelidos": [
+      "sabão líquido"
+    ]
+  },
+  {
+    "id": 183,
+    "nome": "Sabão Líquido para Roupas Ypê 1 L",
+    "marca": "Ypê",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 16.9,
+    "estoque": 59,
+    "apelidos": [
+      "sabão líquido"
+    ]
+  },
+  {
+    "id": 184,
+    "nome": "Água Sanitária Qboa 1 L",
+    "marca": "Qboa",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 4.49,
+    "estoque": 0,
+    "apelidos": [
+      "cândida",
+      "candida",
+      "água sanitária"
+    ]
+  },
+  {
+    "id": 185,
+    "nome": "Água Sanitária Ypê 1 L",
+    "marca": "Ypê",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 3.99,
+    "estoque": 21,
+    "apelidos": [
+      "cândida",
+      "candida",
+      "água sanitária"
+    ]
+  },
+  {
+    "id": 186,
+    "nome": "Amaciante de Roupas Comfort 1 L",
+    "marca": "Comfort",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 13.9,
+    "estoque": 52,
+    "apelidos": [
+      "amaciante"
+    ]
+  },
+  {
+    "id": 187,
+    "nome": "Amaciante de Roupas Ypê 2 L",
+    "marca": "Ypê",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 12.9,
+    "estoque": 10,
+    "apelidos": [
+      "amaciante"
+    ]
+  },
+  {
+    "id": 188,
+    "nome": "Amaciante de Roupas Downy 500 ml",
+    "marca": "Downy",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 11.9,
+    "estoque": 29,
+    "apelidos": [
+      "amaciante"
+    ]
+  },
+  {
+    "id": 189,
+    "nome": "Desinfetante Pinho Sol 500 ml",
+    "marca": "Pinho Sol",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 6.99,
+    "estoque": 60,
+    "apelidos": [
+      "desinfetante"
+    ]
+  },
+  {
+    "id": 190,
+    "nome": "Desinfetante Veja 500 ml",
+    "marca": "Veja",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 5.99,
+    "estoque": 0,
+    "apelidos": [
+      "desinfetante"
+    ]
+  },
+  {
+    "id": 191,
+    "nome": "Limpador Multiuso Veja 500 ml",
+    "marca": "Veja",
+    "categoria": "Limpeza",
+    "unidade": "frasco",
+    "preco": 6.49,
+    "estoque": 15,
+    "apelidos": [
+      "multiuso",
+      "limpa tudo"
+    ]
+  },
+  {
+    "id": 192,
+    "nome": "Esponja Dupla Face Scotch-Brite 3 unidades",
+    "marca": "Scotch-Brite",
+    "categoria": "Limpeza",
+    "unidade": "pacote",
+    "preco": 6.99,
+    "estoque": 49,
+    "apelidos": [
+      "esponja",
+      "bucha"
+    ]
+  },
+  {
+    "id": 193,
+    "nome": "Lã de Aço Bombril 8 unidades",
+    "marca": "Bombril",
+    "categoria": "Limpeza",
+    "unidade": "pacote",
+    "preco": 3.99,
+    "estoque": 13,
+    "apelidos": [
+      "bombril",
+      "palha de aço",
+      "esponja de aço"
+    ]
+  },
+  {
+    "id": 194,
+    "nome": "Sabão em Barra Ypê 5 unidades",
+    "marca": "Ypê",
+    "categoria": "Limpeza",
+    "unidade": "pacote",
+    "preco": 9.99,
+    "estoque": 10,
+    "apelidos": [
+      "sabão em barra",
+      "sabão de pedra"
+    ]
+  },
+  {
+    "id": 195,
+    "nome": "Saco de Lixo 30 L Dover Roll 30 unidades",
+    "marca": "Dover Roll",
+    "categoria": "Limpeza",
+    "unidade": "pacote",
+    "preco": 8.99,
+    "estoque": 0,
+    "apelidos": [
+      "saco de lixo",
+      "saquinho de lixo"
+    ]
+  },
+  {
+    "id": 196,
+    "nome": "Papel Toalha Snob 2 rolos",
+    "marca": "Snob",
+    "categoria": "Limpeza",
+    "unidade": "pacote",
+    "preco": 6.99,
+    "estoque": 41,
+    "apelidos": [
+      "papel toalha"
+    ]
+  },
+  {
+    "id": 197,
+    "nome": "Fósforo Fiat Lux 10 caixas",
+    "marca": "Fiat Lux",
+    "categoria": "Limpeza",
+    "unidade": "pacote",
+    "preco": 4.99,
+    "estoque": 44,
+    "apelidos": [
+      "fósforo",
+      "fosforo"
+    ]
+  }
+]
