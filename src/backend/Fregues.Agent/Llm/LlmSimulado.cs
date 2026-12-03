@@ -66,7 +66,14 @@ public partial class LlmSimulado : ILlmClient
             return Chamar(DefinicoesFerramentas.ConsultarPoliticas, new { pergunta = mensagem });
         }
 
-        var termo = string.Join(' ', tokens.Where(t => !NumerosPorExtenso.ContainsKey(t) && !t.Any(char.IsDigit) && t != "quero" && t != "me" && t != "manda"));
+        var semPedido = tokens.Where(t => t is not ("quero" or "me" or "manda" or "queria" or "de")).ToList();
+        var indiceQuantidade = semPedido.FindIndex(t => NumerosPorExtenso.ContainsKey(t) || t.All(c => char.IsDigit(c) || c == ','));
+        if (indiceQuantidade == 0)
+        {
+            semPedido.RemoveAt(0);
+        }
+
+        var termo = string.Join(' ', semPedido);
         if (termo.Length == 0)
         {
             return Responder("Me diga o que você gostaria de comprar.");
