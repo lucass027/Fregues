@@ -49,6 +49,21 @@ describe('Chat', () => {
     expect(JSON.parse(String(chamada[1]!.body))).toEqual({ sessaoId: null, mensagem: 'quero 2 arroz de 5 kg' })
   })
 
+  it('mostra negrito da resposta sem os asteriscos', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation((entrada) => {
+      if (String(entrada).endsWith('/api/loja')) return json(loja)
+      return json({ sessaoId: 'abc', resposta: 'Temos o **Arroz Camil 5 kg**.', carrinho, estado: 'MontandoPedido', modoSimulado: false })
+    })
+
+    render(<Chat />)
+    await userEvent.type(screen.getByLabelText('Sua mensagem'), 'arroz')
+    await userEvent.click(screen.getByRole('button', { name: 'Enviar' }))
+
+    const destaque = await screen.findByText('Arroz Camil 5 kg')
+    expect(destaque.tagName).toBe('STRONG')
+    expect(screen.queryByText(/\*\*/)).not.toBeInTheDocument()
+  })
+
   it('mostra aviso amigável quando a IA está indisponível', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation((entrada) => {
       if (String(entrada).endsWith('/api/loja')) return json(loja)

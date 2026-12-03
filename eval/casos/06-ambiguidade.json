@@ -58,6 +58,20 @@
           "buscar_produtos"
         ]
       }
+    },
+    {
+      "id": "ambiguo-04",
+      "turnos": [
+        "opa queria 2 sacos de arroz",
+        "quero o camil"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "respostaContemAlgum": [
+          "1 kg",
+          "5 kg"
+        ]
+      }
     }
   ]
 }

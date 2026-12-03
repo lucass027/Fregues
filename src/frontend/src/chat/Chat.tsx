@@ -11,6 +11,10 @@ interface Mensagem {
 
 const sugestoes = ['Ver meu carrinho', 'Qual o horário da loja?', 'Quais formas de pagamento?']
 
+function comNegrito(texto: string) {
+  return texto.split(/\*\*(.+?)\*\*/g).map((parte, indice) => (indice % 2 === 1 ? <strong key={indice}>{parte}</strong> : parte))
+}
+
 export default function Chat() {
   const [loja, setLoja] = useState<Loja | null>(null)
   const [mensagens, setMensagens] = useState<Mensagem[]>([])
@@ -97,7 +101,7 @@ export default function Chat() {
             </div>
             {mensagens.map((mensagem, indice) => (
               <div key={indice} className={`balao ${mensagem.autor}`}>
-                {mensagem.texto}
+                {mensagem.autor === 'loja' ? comNegrito(mensagem.texto) : mensagem.texto}
               </div>
             ))}
             {carregando && <div className="balao loja digitando">Consultando a loja...</div>}
