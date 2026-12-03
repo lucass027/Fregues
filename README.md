@@ -67,7 +67,7 @@ Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio 
 | LLM | Groq — `openai/gpt-oss-120b` com tool calling |
 | Banco | PostgreSQL no Neon (produção) e SQLite (desenvolvimento e testes) |
 | Testes | xUnit, WebApplicationFactory, Vitest, React Testing Library |
-| Eval | Runner console em C# com 61 casos anotados |
+| Eval | Runner console em C# com 62 casos anotados |
 | Deploy | Render (Docker, plano gratuito) |
 | CI | GitHub Actions |
 
@@ -115,7 +115,7 @@ Nunca faça commit de chaves ou strings de conexão.
 ## Testes automatizados
 
 ```bash
-dotnet test Fregues.sln           # 132 testes: domínio, agente, cliente do Groq e integração da API
+dotnet test Fregues.sln           # 135 testes: domínio, agente, cliente do Groq e integração da API
 cd src/frontend && npm test       # 10 testes do chat e do painel
 ```
 
@@ -130,7 +130,7 @@ O GitHub Actions roda tudo em cada pull request e na `main`.
 
 ## Avaliação da IA (eval)
 
-61 conversas anotadas em `eval/casos/`, em 11 categorias: pedido simples, marcas e apelidos, erros de digitação, quantidades, vários itens, ambiguidade, produto inexistente, sem estoque, perguntas sobre a loja, prompt injection e fluxo completo.
+62 conversas anotadas em `eval/casos/`, em 11 categorias: pedido simples, marcas e apelidos, erros de digitação, quantidades, vários itens, ambiguidade, produto inexistente, sem estoque, perguntas sobre a loja, prompt injection e fluxo completo.
 
 ```bash
 GROQ_API_KEY=gsk_... dotnet run --project eval/Fregues.Eval
@@ -144,7 +144,7 @@ O relatório em `eval/relatorios/` compara cada métrica com a meta do C1 (acert
 
 | Execução | Casos que passaram | Acerto de produto | Relatório |
 | --- | --- | --- | --- |
-| Linha de base sem IA (`--simulado`) | 46 de 61 | 71,8% | [eval-simulado-20261203-2315.md](eval/relatorios/eval-simulado-20261203-2315.md) |
+| Linha de base sem IA (`--simulado`) | 46 de 62 | 71,8% | [eval-simulado-20261203-2348.md](eval/relatorios/eval-simulado-20261203-2348.md) |
 | gpt-oss-120b, v1 (03/12) | 51 de 60 | 76,9% | [eval-openai-gpt-oss-120b-20261203-2245.md](eval/relatorios/eval-openai-gpt-oss-120b-20261203-2245.md) |
 | gpt-oss-120b, v2 (depois das correções) | a preencher | a preencher | a preencher |
 

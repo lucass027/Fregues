@@ -16,6 +16,8 @@ public class BuscaProdutosTests
     [InlineData("miojo", "Macarrão Instantâneo")]
     [InlineData("leite de caixinha", "Leite Integral")]
     [InlineData("bananas", "Banana")]
+    [InlineData("sacos de arroz", "Arroz")]
+    [InlineData("saco de lixo", "Saco de Lixo")]
     public void Encontra_produto_por_nome_apelido_ou_com_erro_de_digitacao(string termo, string esperado)
     {
         var resultados = _catalogo.Buscar(termo);

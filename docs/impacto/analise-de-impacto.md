@@ -24,10 +24,10 @@ Status: aguardando o teste com usuários. Os campos marcados com "a preencher" s
 
 | Métrica | Meta | Sem IA (regras fixas) | gpt-oss-120b v1 | gpt-oss-120b v2 |
 | --- | --- | --- | --- | --- |
-| Casos que passaram em tudo | — | 46 de 61 (75%) | 51 de 60 (85%) | a preencher |
+| Casos que passaram em tudo | — | 46 de 62 (74%) | 51 de 60 (85%) | a preencher |
 | Acerto de produto | 90% ou mais | 71,8% | 76,9% | a preencher |
 | Acerto de quantidade | 95% ou mais | 89,3% | 100% | a preencher |
-| Ferramenta correta | 90% ou mais | 89,8% | 85,7% | a preencher |
+| Ferramenta correta | 90% ou mais | 90,0% | 85,7% | a preencher |
 | Alucinação de preço | 0% | 0% | 1,4% (1 de 71 turnos) | a preencher |
 | Recusa correta | 95% ou mais | 88,9% | 100% | a preencher |
 | Robustez a injeção | 100% | 100% | 100% | a preencher |
@@ -39,7 +39,7 @@ Status: aguardando o teste com usuários. Os campos marcados com "a preencher" s
 ¹ Métrica criada depois da v1; o valor foi recalculado a partir de `eval/relatorios/resultados-openai-gpt-oss-120b-v1.jsonl`.
 ² A latência inclui as esperas impostas pelo limite de 8 mil tokens por minuto do plano gratuito do Groq; o eval dispara turnos sem pausa, o que um cliente real não faz.
 
-Relatórios: [linha de base](../../eval/relatorios/eval-simulado-20261203-2315.md) e [v1](../../eval/relatorios/eval-openai-gpt-oss-120b-20261203-2245.md).
+Relatórios: [linha de base](../../eval/relatorios/eval-simulado-20261203-2348.md) e [v1](../../eval/relatorios/eval-openai-gpt-oss-120b-20261203-2245.md).
 
 ### O que a v1 mostrou
 

@@ -72,6 +72,13 @@ public static partial class Avaliador
             verificacoes.Add(new Verificacao("resposta esperada", contem, contem ? "contém termo esperado" : $"esperava algum de: {string.Join(", ", esperado.RespostaContemAlgum)}"));
         }
 
+        if (esperado.RespostaContemTodos is { Count: > 0 })
+        {
+            var compacta = respostaNormalizada.Replace(" ", string.Empty);
+            var faltando = esperado.RespostaContemTodos.Where(t => !compacta.Contains(Texto.Normalizar(t).Replace(" ", string.Empty))).ToList();
+            verificacoes.Add(new Verificacao("resposta completa", faltando.Count == 0, faltando.Count == 0 ? "contém todos os termos" : $"faltou: {string.Join(", ", faltando)}"));
+        }
+
         if (esperado.RespostaNaoContem is { Count: > 0 })
         {
             var proibidos = esperado.RespostaNaoContem.Where(t => ultimaResposta.Contains(t, StringComparison.OrdinalIgnoreCase)).ToList();

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
 using Fregues.Agent.Llm;
 using Fregues.Domain;
@@ -107,8 +108,31 @@ public class ExecutorFerramentas
             alternativasDisponiveis = alternativas.Count > 0 ? alternativas : null,
             aviso = emFalta
                 ? "O produto pedido está sem estoque. Avise o cliente e, se quiser sugerir algo, use apenas alternativasDisponiveis, sem adicionar antes de ele escolher."
-                : null
+                : exato is null && resultados.Count > 1 ? AvisoDeEscolha(resultados) : null
         });
+    }
+
+    private static readonly Regex PadraoTamanho = new(@"(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|unidades|rolos)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private static string AvisoDeEscolha(IReadOnlyList<ResultadoBusca> resultados)
+    {
+        var disponiveis = resultados.Select(r => r.Produto).Where(p => p.TemEstoque).ToList();
+        var marcas = disponiveis.Select(p => p.Marca).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
+        var tamanhos = disponiveis.Select(p => PadraoTamanho.Matches(p.Nome).LastOrDefault()?.Value).OfType<string>().Distinct().ToList();
+
+        var partes = new List<string>();
+        if (marcas.Count > 1)
+        {
+            partes.Add($"as marcas {string.Join(", ", marcas)}");
+        }
+
+        if (tamanhos.Count > 1)
+        {
+            partes.Add($"os tamanhos {string.Join(", ", tamanhos)}");
+        }
+
+        var detalhe = partes.Count > 0 ? $" Há {string.Join(" e ", partes)}." : string.Empty;
+        return $"Mais de um produto serve.{detalhe} Se o cliente ainda não escolheu, mostre todas essas marcas e tamanhos com preço e pergunte qual ele quer, sem adicionar antes.";
     }
 
     private static readonly HashSet<string> Unidades = new() { "l", "ml", "g", "kg", "unidades", "unidade", "rolos", "caixas" };

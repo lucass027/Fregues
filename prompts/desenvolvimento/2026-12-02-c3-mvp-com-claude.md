@@ -26,11 +26,11 @@ Decisões tomadas por mim nas perguntas feitas pela IA antes de começar:
 | Parte | Arquivos | Como validei |
 | --- | --- | --- |
 | Catálogo simulado e políticas da loja | `data/seed/` | Revisão dos produtos, preços e bairros |
-| Regras de negócio | `src/backend/Fregues.Domain/` | 81 testes unitários |
-| Agente com tool calling e prompt de sistema | `src/backend/Fregues.Agent/` | 30 testes com LLM roteirizado |
+| Regras de negócio | `src/backend/Fregues.Domain/` | 83 testes unitários |
+| Agente com tool calling e prompt de sistema | `src/backend/Fregues.Agent/` | 31 testes com LLM roteirizado |
 | API, banco e cliente do Groq | `src/backend/Fregues.Api/`, `src/backend/Fregues.Infrastructure/` | 21 testes de integração e teste manual com o modo simulado |
 | Frontend (chat e painel) | `src/frontend/` | 10 testes com Vitest e conferência visual |
-| Eval com 61 casos | `eval/` | Execução no modo simulado (linha de base) e com o Groq |
+| Eval com 62 casos | `eval/` | Execução no modo simulado (linha de base) e com o Groq |
 | Deploy e CI | `Dockerfile`, `render.yaml`, `.github/workflows/ci.yml` | Publicação no Render |
 | Documentação | `README.md`, `docs/` | Leitura e ajustes |
 
@@ -72,3 +72,18 @@ O eval v1 com o gpt-oss-120b passou em 51 de 60 casos. A análise das falhas e a
 - 25 testes novos (132 no backend).
 
 Falta rodar o eval v2 e preencher a coluna correspondente.
+
+## 03/12/2026 — arroz só em 1 kg
+
+Prompt usado, depois de testar de novo no deploy:
+
+> "Ele só disse que tem duas marcas de 1 kg. Porém não dá mais de uma opção de gramatura diferente."
+
+A busca por "sacos de arroz" não devolvia nada, porque "sacos" contava como termo obrigatório. Sem resultado, o modelo seguia por conta própria e mostrava só parte das opções.
+
+O que mudou:
+
+- "saco", "pote", "fardo", "bandeja" e variações viraram palavras vazias na busca, como já eram "pacote" e "caixa";
+- quando mais de um produto serve, `buscar_produtos` devolve um aviso que lista as marcas e os tamanhos disponíveis;
+- regra 3 do prompt: não acrescentar à busca marca ou tamanho que o cliente não disse, e mostrar todas as marcas e tamanhos que vieram;
+- o eval ganhou a verificação "resposta completa" (todos os termos, não só um) e o caso `ambiguo-05`; o `ambiguo-04` passou a exigir 1 kg e 5 kg na resposta.

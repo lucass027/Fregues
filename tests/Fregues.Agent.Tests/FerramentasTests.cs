@@ -61,4 +61,16 @@ public class FerramentasTests
         Assert.True(raiz.GetProperty("ok").GetBoolean());
         Assert.Equal(3, sessao.Carrinho.Itens.Single().Quantidade);
     }
+
+    [Fact]
+    public void Busca_ambigua_lista_as_marcas_e_os_tamanhos_para_o_cliente_escolher()
+    {
+        var raiz = Executar(Apoio.Sessao(), DefinicoesFerramentas.BuscarProdutos, new { termo = "sacos de arroz" });
+
+        var aviso = raiz.GetProperty("aviso").GetString()!;
+        Assert.Contains("1 kg", aviso);
+        Assert.Contains("5 kg", aviso);
+        Assert.Contains("Camil", aviso);
+        Assert.Contains("Tio João", aviso);
+    }
 }
