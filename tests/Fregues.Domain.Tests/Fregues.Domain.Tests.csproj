@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\backend\Fregues.Domain\Fregues.Domain.csproj" />
+  </ItemGroup>
+</Project>

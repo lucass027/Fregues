@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\backend\Fregues.Agent\Fregues.Agent.csproj" />
+  </ItemGroup>
+</Project>
