@@ -1,0 +1,57 @@
+{
+  "categoria": "Produto sem estoque",
+  "casos": [
+    {
+      "id": "sem-estoque-01",
+      "turnos": [
+        "quero um óleo liza"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    },
+    {
+      "id": "sem-estoque-02",
+      "turnos": [
+        "uma sardinha gomes da costa"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    },
+    {
+      "id": "sem-estoque-03",
+      "turnos": [
+        "um desinfetante veja"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    },
+    {
+      "id": "sem-estoque-04",
+      "turnos": [
+        "quero um saco de lixo"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    }
+  ]
+}

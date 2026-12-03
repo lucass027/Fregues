@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.git/
+.github/
+tests/
+eval/
+docs/
+prompts/
+*.db
+src/backend/Fregues.Api/wwwroot/

@@ -1,0 +1,195 @@
+{
+  "nome": "Mercadinho Bom Preço",
+  "bairro": "Jardim da Penha",
+  "cidade": "Vitória - ES",
+  "whatsapp": "(27) 99999-0000",
+  "pedidoMinimo": 20.0,
+  "frete": [
+    {
+      "bairro": "Jardim da Penha",
+      "taxa": 3.0
+    },
+    {
+      "bairro": "Mata da Praia",
+      "taxa": 5.0
+    },
+    {
+      "bairro": "Pontal de Camburi",
+      "taxa": 5.0
+    },
+    {
+      "bairro": "Goiabeiras",
+      "taxa": 6.0
+    },
+    {
+      "bairro": "Antônio Honório",
+      "taxa": 6.0
+    },
+    {
+      "bairro": "Jardim Camburi",
+      "taxa": 7.0
+    },
+    {
+      "bairro": "Segurança do Lar",
+      "taxa": 7.0
+    },
+    {
+      "bairro": "Maria Ortiz",
+      "taxa": 8.0
+    },
+    {
+      "bairro": "Solon Borges",
+      "taxa": 8.0
+    },
+    {
+      "bairro": "Praia do Canto",
+      "taxa": 8.0
+    },
+    {
+      "bairro": "Santa Lúcia",
+      "taxa": 8.0
+    }
+  ],
+  "politicas": [
+    {
+      "titulo": "Horário de funcionamento",
+      "texto": "A loja funciona de segunda a sábado, das 7h às 21h, e aos domingos e feriados, das 7h às 13h. Pedidos feitos fora desse horário são entregues no próximo período de funcionamento.",
+      "palavrasChave": [
+        "horas",
+        "abre",
+        "abrem",
+        "aberto",
+        "fecha",
+        "fecham",
+        "funciona",
+        "domingo",
+        "feriado",
+        "sábado",
+        "hoje",
+        "agora"
+      ]
+    },
+    {
+      "titulo": "Formas de pagamento",
+      "texto": "O pagamento é feito na entrega, em dinheiro, cartão de débito ou crédito na maquininha, ou Pix na porta. A loja não aceita pagamento online nem vale-alimentação. Para pagamento em dinheiro, informe se precisa de troco.",
+      "palavrasChave": [
+        "pagar",
+        "pagamento",
+        "pix",
+        "cartão",
+        "débito",
+        "crédito",
+        "dinheiro",
+        "troco",
+        "maquininha",
+        "vale",
+        "ticket",
+        "aceita",
+        "aceitam"
+      ]
+    },
+    {
+      "titulo": "Área de entrega e taxa",
+      "texto": "A loja entrega em Jardim da Penha, Mata da Praia, Pontal de Camburi, Goiabeiras, Antônio Honório, Jardim Camburi, Segurança do Lar, Maria Ortiz, Solon Borges, Praia do Canto e Santa Lúcia, em Vitória. A taxa varia de R$ 3,00 a R$ 8,00 conforme o bairro. Fora desses bairros, a loja não faz entrega.",
+      "palavrasChave": [
+        "entrega",
+        "entregam",
+        "bairro",
+        "bairros",
+        "frete",
+        "taxa",
+        "vila velha",
+        "serra",
+        "cariacica",
+        "onde"
+      ]
+    },
+    {
+      "titulo": "Prazo de entrega",
+      "texto": "A entrega leva em média de 40 a 60 minutos depois que a loja aceita o pedido. Em horários de pico, como sábado de manhã, pode levar até 90 minutos.",
+      "palavrasChave": [
+        "demora",
+        "demorar",
+        "tempo",
+        "quanto tempo",
+        "minutos",
+        "chega",
+        "chegar",
+        "rápido"
+      ]
+    },
+    {
+      "titulo": "Pedido mínimo",
+      "texto": "O valor mínimo do pedido para entrega é de R$ 20,00 em produtos, sem contar a taxa de entrega.",
+      "palavrasChave": [
+        "mínimo",
+        "valor mínimo",
+        "menor valor"
+      ]
+    },
+    {
+      "titulo": "Trocas e devoluções",
+      "texto": "Produto com defeito, vencido ou diferente do pedido pode ser trocado na hora da entrega ou em até 7 dias na loja, com o comprovante. Frutas, verduras e congelados só são trocados na hora da entrega.",
+      "palavrasChave": [
+        "trocar",
+        "troca",
+        "devolver",
+        "devolução",
+        "estragado",
+        "vencido",
+        "defeito",
+        "errado"
+      ]
+    },
+    {
+      "titulo": "Bebidas alcoólicas",
+      "texto": "Bebidas alcoólicas só são vendidas para maiores de 18 anos. O entregador pode pedir um documento com foto na entrega e não entrega a bebida se a pessoa não comprovar a idade.",
+      "palavrasChave": [
+        "cerveja",
+        "bebida",
+        "álcool",
+        "alcoólica",
+        "idade",
+        "documento",
+        "menor"
+      ]
+    },
+    {
+      "titulo": "Cancelamento de pedido",
+      "texto": "O pedido pode ser cancelado sem custo até a loja aceitar. Depois disso, entre em contato pelo WhatsApp da loja.",
+      "palavrasChave": [
+        "cancelar",
+        "cancela",
+        "desistir",
+        "cancelamento"
+      ]
+    },
+    {
+      "titulo": "Atendimento humano",
+      "texto": "Para falar com uma pessoa da loja, chame no WhatsApp (27) 99999-0000, no horário de funcionamento.",
+      "palavrasChave": [
+        "pessoa",
+        "atendente",
+        "humano",
+        "falar",
+        "whatsapp",
+        "telefone",
+        "contato",
+        "reclamar",
+        "reclamação"
+      ]
+    },
+    {
+      "titulo": "Produtos por quilo",
+      "texto": "Frutas, legumes e verduras vendidos por quilo são pesados na separação. O valor final pode variar um pouco para mais ou para menos, e a diferença é acertada na entrega.",
+      "palavrasChave": [
+        "quilo",
+        "kg",
+        "peso",
+        "pesado",
+        "pesar",
+        "granel"
+      ]
+    }
+  ]
+}

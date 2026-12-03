@@ -1,0 +1,63 @@
+{
+  "categoria": "Pedido ambíguo",
+  "casos": [
+    {
+      "id": "ambiguo-01",
+      "turnos": [
+        "quero arroz"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "respostaContemAlgum": [
+          "Tio João",
+          "Camil",
+          "Prato Fino",
+          "qual"
+        ],
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    },
+    {
+      "id": "ambiguo-02",
+      "turnos": [
+        "quero arroz",
+        "o camil de 5 kg"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Arroz Branco Tipo 1 Camil 5 kg",
+            "quantidade": 1
+          }
+        ],
+        "carrinhoExato": true,
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "ambiguo-03",
+      "turnos": [
+        "quero um refrigerante de 2 litros"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "respostaContemAlgum": [
+          "Coca",
+          "Guaraná",
+          "Pepsi",
+          "Fanta",
+          "Sprite",
+          "qual"
+        ],
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    }
+  ]
+}

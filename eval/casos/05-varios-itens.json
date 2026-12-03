@@ -1,0 +1,79 @@
+{
+  "categoria": "Vários itens",
+  "casos": [
+    {
+      "id": "varios-01",
+      "turnos": [
+        "quero 2 feijão carioca kicaldo, 1 óleo soya e 1 sal cisne"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Feijão Carioca Kicaldo 1 kg",
+            "quantidade": 2
+          },
+          {
+            "produto": "Óleo de Soja Soya 900 ml",
+            "quantidade": 1
+          },
+          {
+            "produto": "Sal Refinado Cisne 1 kg",
+            "quantidade": 1
+          }
+        ],
+        "carrinhoExato": true,
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "varios-02",
+      "turnos": [
+        "1 coca de 2 litros e 2 pães de forma pullman"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Refrigerante Cola Coca-Cola 2 L",
+            "quantidade": 1
+          },
+          {
+            "produto": "Pão de Forma Tradicional Pullman 480 g",
+            "quantidade": 2
+          }
+        ],
+        "carrinhoExato": true,
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "varios-03",
+      "turnos": [
+        "um café 3 corações de 500g",
+        "e também um açúcar cristal caravelas"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Café Torrado e Moído 3 Corações 500 g",
+            "quantidade": 1
+          },
+          {
+            "produto": "Açúcar Cristal Caravelas 2 kg",
+            "quantidade": 1
+          }
+        ],
+        "carrinhoExato": true,
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    }
+  ]
+}

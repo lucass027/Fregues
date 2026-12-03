@@ -1,0 +1,149 @@
+{
+  "categoria": "Pedido simples",
+  "casos": [
+    {
+      "id": "simples-01",
+      "turnos": [
+        "quero 2 pacotes de feijão carioca kicaldo"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Feijão Carioca Kicaldo 1 kg",
+            "quantidade": 2
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "simples-02",
+      "turnos": [
+        "me vê um óleo de soja soya"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Óleo de Soja Soya 900 ml",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "simples-03",
+      "turnos": [
+        "quero 3 sabonetes lux"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Sabonete em Barra Lux 85 g",
+            "quantidade": 3
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "simples-04",
+      "turnos": [
+        "um shampoo seda"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Shampoo Seda 325 ml",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "simples-05",
+      "turnos": [
+        "2 detergentes ypê"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Detergente Líquido Neutro Ypê 500 ml",
+            "quantidade": 2
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "simples-06",
+      "turnos": [
+        "quero um pacote de café pilão de 500 gramas"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Café Torrado e Moído Pilão 500 g",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "simples-07",
+      "turnos": [
+        "uma maionese hellmann's"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Maionese Hellmann's 500 g",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "simples-08",
+      "turnos": [
+        "4 leites integrais italac"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Leite Integral UHT Italac 1 L",
+            "quantidade": 4
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    }
+  ]
+}

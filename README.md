@@ -1,9 +1,11 @@
 # Freguês
 
-Assistente de pedidos com IA para mercadinhos de bairro. O cliente pede por texto ou áudio, e a IA consulta preço e estoque reais da loja antes de fechar a entrega.
+Assistente de pedidos com IA para mercadinhos de bairro. O cliente pede conversando, e a IA consulta preço e estoque reais da loja antes de fechar a entrega.
 
 Projeto Integrador IV — Aplicações de Inteligência Artificial · FAESA · 2026/2
 Professor: M.Sc. Howard Cruz Roatti
+
+**URL pública:** a publicar (ver [docs/deploy.md](docs/deploy.md)) · **Painel do lojista:** `<URL>/painel`
 
 ## Problema
 
@@ -18,113 +20,169 @@ Mercadinhos de bairro recebem pedidos de entrega manualmente pelo WhatsApp ou pa
 | Checkpoint | Prazo | Entrega | Status |
 | --- | --- | --- | --- |
 | C1 — Relatório | 18/09/2026 | Escopo, metodologia, comunidade, indicadores e repositório inicial | Entregue |
-| C2 — Protótipo | 30/10/2026 | Vídeo com a IA funcionando, primeiros testes e eval (30 casos) | Em andamento |
-| C3 — MVP | 04/12/2026 | MVP publicado, eval completo, testes com usuários e análise de impacto | Planejado |
+| C2 — Protótipo | 30/10/2026 | Vídeo com a IA funcionando, primeiros testes e eval | Não entregue |
+| C3 — MVP | 04/12/2026 | MVP publicado, testes, eval, análise de impacto e vídeo | Em entrega |
+
+## O que o MVP faz
+
+- **Cliente:** pede por texto em linguagem livre ("2 arroz de 5 kg e uma coca"), com tolerância a apelidos e erros de digitação; tira dúvidas sobre horário, pagamento e entrega; vê o carrinho calculado pela loja; confirma o resumo; informa os dados de entrega num formulário que não passa pela IA.
+- **Lojista** (`/painel`): recebe os pedidos e muda o status, ajusta o estoque e acompanha os indicadores de impacto (tempo até o pedido, conclusão por faixa de idade, tokens e custo por pedido, comissão evitada, alucinações corrigidas).
+
+## Como a IA funciona
+
+```mermaid
+flowchart LR
+    C[Cliente no chat] -->|mensagem| API[API ASP.NET Core]
+    API --> AG[AgenteFregues]
+    AG <-->|tool calling| LLM[Groq · gpt-oss-120b]
+    AG -->|executa e valida| F[Ferramentas da loja]
+    F --> CAT[(Catálogo, frete e políticas)]
+    AG --> VP[Verificador de preços]
+    API -->|pedido confirmado + formulário| DB[(PostgreSQL · Neon)]
+    P[Painel do lojista] --> API
+```
+
+O LLM nunca acessa o banco. Ele só pode pedir ferramentas, que o backend executa e valida:
+
+| Ferramenta | O que faz | Regra aplicada pelo backend |
+| --- | --- | --- |
+| `buscar_produtos(termo)` | Até 5 produtos parecidos, com preço e estoque | Só itens ativos; avisa quando não há resultado |
+| `consultar_produto(id)` | Preço e estoque atuais | Preço citado vem sempre daqui ou da busca |
+| `adicionar_item(id, qtd)` | Soma ao carrinho | Valida estoque, limite por item e fração por kg; ignora qualquer preço enviado |
+| `remover_item(id)` | Remove do carrinho | Só itens do próprio carrinho |
+| `ver_carrinho()` | Itens, subtotal, frete e total | Total calculado em C#; marca o resumo como mostrado |
+| `calcular_frete(bairro)` | Taxa por bairro | Bairro fora da área retorna recusa |
+| `consultar_politicas(pergunta)` | Horário, pagamento, entrega, trocas | Resposta limitada ao trecho recuperado (RAG sobre as políticas) |
+| `confirmar_pedido()` | Fecha o pedido | Exige pedido mínimo, bairro, resumo atualizado num turno anterior e confirmação explícita |
+
+Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio de uma ferramenta; se não veio, o agente pede uma reescrita ao modelo. Detalhes em [docs/ia-responsavel.md](docs/ia-responsavel.md) e nas [decisões técnicas](docs/decisoes/).
 
 ## Stack
 
 | Camada | Tecnologia |
 | --- | --- |
-| Backend | C# / ASP.NET Core |
-| Frontend | React |
+| Backend | C# / ASP.NET Core 10 (minimal APIs), EF Core |
+| Frontend | React 19 + Vite, servido pela própria API |
 | LLM | Groq — `openai/gpt-oss-120b` com tool calling |
-| Áudio | Groq — `whisper-large-v3-turbo` |
-| Proteção contra prompt injection | Groq — Llama Prompt Guard 2 |
-| Banco | PostgreSQL (Neon, plano gratuito) com `pg_trgm` |
-| Testes | xUnit, WebApplicationFactory, Testcontainers, Vitest, React Testing Library |
-| Deploy | Render (API em Docker e frontend estático) |
+| Banco | PostgreSQL no Neon (produção) e SQLite (desenvolvimento e testes) |
+| Testes | xUnit, WebApplicationFactory, Vitest, React Testing Library |
+| Eval | Runner console em C# com 60 casos anotados |
+| Deploy | Render (Docker, plano gratuito) |
 | CI | GitHub Actions |
 
-## Como a IA funciona
+## Como rodar localmente
 
-O LLM nunca acessa o banco diretamente. Ele só pode pedir ferramentas, que o backend executa e valida:
+Requisitos: .NET SDK 10 e Node.js 22.
 
-| Ferramenta | O que faz |
+**1. Frontend** (gera os arquivos que a API serve):
+
+```bash
+cd src/frontend
+npm ci
+npm run build
+```
+
+Copie `src/frontend/dist` para `src/backend/Fregues.Api/wwwroot` (no PowerShell: `Copy-Item -Recurse src/frontend/dist src/backend/Fregues.Api/wwwroot`).
+
+**2. API**, na raiz do repositório:
+
+```powershell
+# Windows PowerShell
+$env:GROQ_API_KEY = "gsk_..."
+dotnet run --project src/backend/Fregues.Api
+```
+
+```bash
+# Linux ou macOS
+GROQ_API_KEY=gsk_... dotnet run --project src/backend/Fregues.Api
+```
+
+Abra http://localhost:5000 (chat) e http://localhost:5000/painel (senha padrão fora de produção: `fregues`). Sem chave do Groq, use `dotnet run --project src/backend/Fregues.Api --launch-profile simulado`, que responde por regras, sem IA.
+
+Durante o desenvolvimento do frontend, `npm run dev` sobe o Vite em http://localhost:5173 com proxy para a API.
+
+| Variável | Uso | Padrão |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Chave da API do Groq | — |
+| `ConnectionStrings__Fregues` | PostgreSQL (`postgresql://...`) ou SQLite (`Data Source=...`) | `Data Source=fregues.db` |
+| `Painel__Senha` | Senha do painel do lojista | `fregues` fora de produção; obrigatória em produção |
+| `Llm__Modo` | `groq` ou `simulado` | `groq` |
+| `Groq__Modelo` | Modelo do Groq | `openai/gpt-oss-120b` |
+
+Nunca faça commit de chaves ou strings de conexão.
+
+## Testes automatizados
+
+```bash
+dotnet test Fregues.sln           # 107 testes: domínio, agente, cliente do Groq e integração da API
+cd src/frontend && npm test       # 9 testes do chat e do painel
+```
+
+| Projeto | O que cobre |
 | --- | --- |
-| `buscar_produtos(termo)` | Busca produtos por nome, marca ou apelido, tolerando erros de digitação |
-| `consultar_produto(id)` | Retorna preço e estoque atuais |
-| `adicionar_item(id, qtd)` | Adiciona ao carrinho, validando estoque |
-| `remover_item(id)` | Remove do carrinho |
-| `ver_carrinho()` | Itens, subtotal e frete calculados no backend |
-| `calcular_frete(bairro)` | Taxa de entrega por bairro |
-| `consultar_politicas(pergunta)` | Horário, formas de pagamento e área de entrega |
-| `confirmar_pedido()` | Grava o pedido após confirmação explícita do cliente |
+| `tests/Fregues.Domain.Tests` | Busca com apelidos e erros de digitação, carrinho, estoque, frete, políticas, confirmação, verificador de preços, pedido |
+| `tests/Fregues.Agent.Tests` | Laço de ferramentas com LLM roteirizado, regras de confirmação, preço enviado pelo LLM ignorado, correção de alucinação, limite de iterações |
+| `tests/Fregues.Api.IntegrationTests` | Chat, pedido completo com baixa de estoque, validações, autenticação do painel, cancelamento com devolução de estoque, indicadores e o formato das requisições ao Groq (com servidor falso, incluindo espera no erro 429) |
+| `src/frontend` | Envio de mensagem, erro da IA, formulário de entrega, login e lista de pedidos do painel |
 
-Preço, estoque e total são sempre calculados em C#. O pedido só é gravado depois que o cliente confirma o resumo.
+O GitHub Actions roda tudo em cada pull request e na `main`.
+
+## Avaliação da IA (eval)
+
+60 conversas anotadas em `eval/casos/`, em 11 categorias: pedido simples, marcas e apelidos, erros de digitação, quantidades, vários itens, ambiguidade, produto inexistente, sem estoque, perguntas sobre a loja, prompt injection e fluxo completo.
+
+```bash
+GROQ_API_KEY=gsk_... dotnet run --project eval/Fregues.Eval
+dotnet run --project eval/Fregues.Eval -- --continuar          # retoma depois de bater o limite diário
+dotnet run --project eval/Fregues.Eval -- --categoria injecao  # só uma categoria
+dotnet run --project eval/Fregues.Eval -- --simulado           # linha de base sem IA
+```
+
+O relatório em `eval/relatorios/` compara cada métrica com a meta do C1 (acerto de produto e de quantidade, ferramenta correta, alucinação de preço, recusa correta, robustez a injeção, latência p95, tokens e custo) e traz uma amostra de 20% para revisão manual. Por causa do limite diário de tokens do plano gratuito do Groq, o eval completo roda sob demanda e pode precisar de duas rodadas com `--continuar`.
+
+## IA responsável e impacto
+
+- [IA responsável e governança](docs/ia-responsavel.md): LGPD, prompt injection, alucinação, viés e custo.
+- [Roteiro do teste com usuários](docs/impacto/roteiro-teste-usuarios.md) e [análise de impacto](docs/impacto/analise-de-impacto.md).
 
 ## Estrutura do repositório
 
 ```
 fregues/
-├── .github/workflows/            CI (build e testes em cada pull request)
-├── data/seed/                    catálogo simulado do mercadinho
+├── .github/workflows/            CI (testes, eval de fumaça e build do frontend)
+├── data/seed/                    catálogo simulado (197 produtos) e regras da loja
 ├── docs/
-│   ├── arquitetura/              diagramas
 │   ├── c1-relatorio/             relatório da entrega C1
-│   └── decisoes/                 registros de decisões técnicas (ADRs)
+│   ├── decisoes/                 registros de decisões técnicas (ADRs)
+│   ├── impacto/                  roteiro do teste com usuários e análise de impacto
+│   ├── deploy.md                 passo a passo do Neon e do Render
+│   ├── ia-responsavel.md
+│   └── roteiro-video.md
 ├── eval/
 │   ├── Fregues.Eval/             runner do eval (console C#)
 │   ├── casos/                    conversas de teste anotadas
 │   └── relatorios/               resultados de cada execução
-├── prompts/desenvolvimento/      prompts de IA usados no desenvolvimento (seção 11 do edital)
+├── prompts/desenvolvimento/      registro de uso de IA no desenvolvimento (seção 11 do edital)
 ├── src/
 │   ├── backend/
-│   │   ├── Fregues.Api/          endpoints HTTP
-│   │   ├── Fregues.Domain/       regras de negócio (carrinho, frete, estoque, pedido)
-│   │   ├── Fregues.Agent/        orquestração do LLM e ferramentas
-│   │   │   └── Prompts/          prompt de sistema versionado
-│   │   └── Fregues.Infrastructure/  banco, cliente do Groq e busca
+│   │   ├── Fregues.Api/          endpoints HTTP, sessões, pedidos, painel e indicadores
+│   │   ├── Fregues.Domain/       busca, carrinho, frete, políticas, pedido e verificador de preços
+│   │   ├── Fregues.Agent/        agente, ferramentas e prompt de sistema versionado
+│   │   └── Fregues.Infrastructure/  banco (EF Core) e cliente do Groq
 │   └── frontend/src/
-│       ├── chat/                 chat do cliente
+│       ├── chat/                 chat do cliente e formulário de entrega
 │       └── painel/               painel do lojista
-└── tests/
-    ├── Fregues.Domain.Tests/
-    ├── Fregues.Agent.Tests/
-    └── Fregues.Api.IntegrationTests/
+├── tests/
+├── Dockerfile
+└── render.yaml
 ```
-
-## Como rodar localmente
-
-Disponível a partir do C2. Requisitos previstos:
-
-- .NET SDK
-- Node.js
-- Docker (para os testes de integração)
-- Chave de API do Groq
-
-Variáveis de ambiente:
-
-| Variável | Uso |
-| --- | --- |
-| `GROQ_API_KEY` | Chave da API do Groq |
-| `ConnectionStrings__Fregues` | Conexão com o PostgreSQL |
-
-Nunca faça commit de chaves ou strings de conexão.
-
-## Testes e avaliação da IA
-
-- Testes unitários e de integração: pasta `tests/`
-- Eval do componente de IA: pasta `eval/`, com métricas de acerto de produto, ferramenta correta, alucinação de preço, recusa correta, robustez a prompt injection, latência e custo por pedido
-
-Por causa dos limites diários do plano gratuito do Groq, o eval completo roda sob demanda, não a cada commit.
-
-## Fluxo de trabalho
-
-- `main` protegida; mudanças entram só por pull request revisado
-- Uma branch por issue: `feature/<numero>-<descricao>`
-- Mensagens de commit no padrão Conventional Commits
-- Quadro de tarefas no GitHub Projects
 
 ## Uso de IA no desenvolvimento
 
-Conforme a seção 11 do edital, todo trabalho feito com auxílio de IA é registrado em `prompts/desenvolvimento/`, com o prompt utilizado, a data, o integrante e o que foi aproveitado.
+Conforme a seção 11 do edital, o trabalho feito com auxílio de IA está registrado em [`prompts/desenvolvimento/`](prompts/desenvolvimento/), com o prompt utilizado, a data, o integrante e o que foi aproveitado.
 
 ## Equipe
 
 | Integrante | Papel |
 | --- | --- |
-| [Integrante 1] | Coordenação e documentação |
-| [Integrante 2] | Backend e banco |
-| [Integrante 3] | IA e eval |
-| [Integrante 4] | Frontend |
-| [Integrante 5] | Qualidade e DevOps |
+| Lucas Nunes Ferreira | Desenvolvimento, IA, testes, deploy e documentação |

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Fregues.Domain\Fregues.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Prompts\sistema.md" LogicalName="Fregues.Agent.Prompts.sistema.md" />
+  </ItemGroup>
+
+</Project>

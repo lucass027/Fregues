@@ -22,3 +22,9 @@ appsettings.Local.json
 eval/relatorios/*.tmp
 .DS_Store
 Thumbs.db
+
+*.db
+*.db-shm
+*.db-wal
+src/backend/Fregues.Api/wwwroot/
+src/frontend/dist/

@@ -1,0 +1,133 @@
+{
+  "categoria": "Quantidades e unidades",
+  "casos": [
+    {
+      "id": "quantidade-01",
+      "turnos": [
+        "meia dúzia de pão francês"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Pão Francês Padaria da Casa 50 g",
+            "quantidade": 6
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "quantidade-02",
+      "turnos": [
+        "1 quilo e meio de banana"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Banana Prata",
+            "quantidade": 1.5
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "quantidade-03",
+      "turnos": [
+        "meio quilo de tomate"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Tomate",
+            "quantidade": 0.5
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "quantidade-04",
+      "turnos": [
+        "uma dúzia de ovos brancos"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Ovos Brancos Granja Mantiqueira 12 unidades",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "quantidade-05",
+      "turnos": [
+        "duas caixas de leite condensado moça"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Leite Condensado Moça 395 g",
+            "quantidade": 2
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "quantidade-06",
+      "turnos": [
+        "3 latas de cerveja heineken"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Cerveja Pilsen Lata Heineken 350 ml",
+            "quantidade": 3
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "quantidade-07",
+      "turnos": [
+        "quero 2 arroz tio joão de 5 kg",
+        "na verdade quero 3 desse arroz"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Arroz Branco Tipo 1 Tio João 5 kg",
+            "quantidade": 3
+          }
+        ],
+        "carrinhoExato": true,
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    }
+  ]
+}
