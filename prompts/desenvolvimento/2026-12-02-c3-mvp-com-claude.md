@@ -28,7 +28,7 @@ Decisões tomadas por mim nas perguntas feitas pela IA antes de começar:
 | Catálogo simulado e políticas da loja | `data/seed/` | Revisão dos produtos, preços e bairros |
 | Regras de negócio | `src/backend/Fregues.Domain/` | 68 testes unitários |
 | Agente com tool calling e prompt de sistema | `src/backend/Fregues.Agent/` | 18 testes com LLM roteirizado |
-| API, banco e cliente do Groq | `src/backend/Fregues.Api/`, `src/backend/Fregues.Infrastructure/` | 15 testes de integração e teste manual com o modo simulado |
+| API, banco e cliente do Groq | `src/backend/Fregues.Api/`, `src/backend/Fregues.Infrastructure/` | 21 testes de integração e teste manual com o modo simulado |
 | Frontend (chat e painel) | `src/frontend/` | 9 testes com Vitest e conferência visual |
 | Eval com 60 casos | `eval/` | Execução no modo simulado (linha de base) e com o Groq |
 | Deploy e CI | `Dockerfile`, `render.yaml`, `.github/workflows/ci.yml` | Publicação no Render |

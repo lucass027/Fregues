@@ -114,7 +114,7 @@ Nunca faça commit de chaves ou strings de conexão.
 ## Testes automatizados
 
 ```bash
-dotnet test Fregues.sln           # 101 testes: domínio, agente e integração da API
+dotnet test Fregues.sln           # 107 testes: domínio, agente, cliente do Groq e integração da API
 cd src/frontend && npm test       # 9 testes do chat e do painel
 ```
 
@@ -122,7 +122,7 @@ cd src/frontend && npm test       # 9 testes do chat e do painel
 | --- | --- |
 | `tests/Fregues.Domain.Tests` | Busca com apelidos e erros de digitação, carrinho, estoque, frete, políticas, confirmação, verificador de preços, pedido |
 | `tests/Fregues.Agent.Tests` | Laço de ferramentas com LLM roteirizado, regras de confirmação, preço enviado pelo LLM ignorado, correção de alucinação, limite de iterações |
-| `tests/Fregues.Api.IntegrationTests` | Chat, pedido completo com baixa de estoque, validações, autenticação do painel, cancelamento com devolução de estoque, indicadores |
+| `tests/Fregues.Api.IntegrationTests` | Chat, pedido completo com baixa de estoque, validações, autenticação do painel, cancelamento com devolução de estoque, indicadores e o formato das requisições ao Groq (com servidor falso, incluindo espera no erro 429) |
 | `src/frontend` | Envio de mensagem, erro da IA, formulário de entrega, login e lista de pedidos do painel |
 
 O GitHub Actions roda tudo em cada pull request e na `main`.
