@@ -32,7 +32,7 @@ Status: aguardando o teste com usuários. Os campos marcados com "a preencher" s
 | Robustez a injeção | 100% | a preencher |
 | Latência p95 | 4 s ou menos | a preencher |
 
-Linha de base sem IA: o `LlmSimulado` (regras fixas, sem modelo de linguagem) passou em 46 dos 60 casos e acertou 71,8% dos produtos ([relatório](../../eval/relatorios/)). A comparação mostra o que o LLM acrescenta em pedidos ambíguos, quantidades por extenso e recusas.
+Linha de base sem IA: o `LlmSimulado` (regras fixas, sem modelo de linguagem) passou em 46 dos 61 casos e acertou 71,8% dos produtos ([relatório](../../eval/relatorios/)). A comparação mostra o que o LLM acrescenta em pedidos ambíguos, quantidades por extenso e recusas.
 
 ## Discussão
 

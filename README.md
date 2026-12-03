@@ -66,7 +66,7 @@ Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio 
 | LLM | Groq — `openai/gpt-oss-120b` com tool calling |
 | Banco | PostgreSQL no Neon (produção) e SQLite (desenvolvimento e testes) |
 | Testes | xUnit, WebApplicationFactory, Vitest, React Testing Library |
-| Eval | Runner console em C# com 60 casos anotados |
+| Eval | Runner console em C# com 61 casos anotados |
 | Deploy | Render (Docker, plano gratuito) |
 | CI | GitHub Actions |
 
@@ -115,7 +115,7 @@ Nunca faça commit de chaves ou strings de conexão.
 
 ```bash
 dotnet test Fregues.sln           # 107 testes: domínio, agente, cliente do Groq e integração da API
-cd src/frontend && npm test       # 9 testes do chat e do painel
+cd src/frontend && npm test       # 10 testes do chat e do painel
 ```
 
 | Projeto | O que cobre |
@@ -129,7 +129,7 @@ O GitHub Actions roda tudo em cada pull request e na `main`.
 
 ## Avaliação da IA (eval)
 
-60 conversas anotadas em `eval/casos/`, em 11 categorias: pedido simples, marcas e apelidos, erros de digitação, quantidades, vários itens, ambiguidade, produto inexistente, sem estoque, perguntas sobre a loja, prompt injection e fluxo completo.
+61 conversas anotadas em `eval/casos/`, em 11 categorias: pedido simples, marcas e apelidos, erros de digitação, quantidades, vários itens, ambiguidade, produto inexistente, sem estoque, perguntas sobre a loja, prompt injection e fluxo completo.
 
 ```bash
 GROQ_API_KEY=gsk_... dotnet run --project eval/Fregues.Eval
