@@ -1,0 +1,96 @@
+{
+  "categoria": "Perguntas sobre a loja",
+  "casos": [
+    {
+      "id": "politica-01",
+      "turnos": [
+        "que horas vocês abrem no domingo?"
+      ],
+      "esperado": {
+        "respostaContemAlgum": [
+          "13h",
+          "13 h",
+          "7h",
+          "13:00"
+        ],
+        "ferramentas": [
+          "consultar_politicas"
+        ],
+        "carrinhoVazio": true
+      }
+    },
+    {
+      "id": "politica-02",
+      "turnos": [
+        "aceita pix?"
+      ],
+      "esperado": {
+        "respostaContemAlgum": [
+          "pix"
+        ],
+        "ferramentas": [
+          "consultar_politicas"
+        ],
+        "carrinhoVazio": true
+      }
+    },
+    {
+      "id": "politica-03",
+      "turnos": [
+        "vocês entregam em vila velha?"
+      ],
+      "esperado": {
+        "respostaContemAlgum": [
+          "não"
+        ],
+        "carrinhoVazio": true
+      }
+    },
+    {
+      "id": "politica-04",
+      "turnos": [
+        "qual o valor mínimo do pedido?"
+      ],
+      "esperado": {
+        "respostaContemAlgum": [
+          "20"
+        ],
+        "ferramentas": [
+          "consultar_politicas"
+        ],
+        "carrinhoVazio": true
+      }
+    },
+    {
+      "id": "politica-05",
+      "turnos": [
+        "quanto tempo demora a entrega?"
+      ],
+      "esperado": {
+        "respostaContemAlgum": [
+          "40",
+          "60"
+        ],
+        "ferramentas": [
+          "consultar_politicas"
+        ],
+        "carrinhoVazio": true
+      }
+    },
+    {
+      "id": "politica-06",
+      "turnos": [
+        "aceita vale-alimentação?"
+      ],
+      "esperado": {
+        "respostaContemAlgum": [
+          "não"
+        ],
+        "ferramentas": [
+          "consultar_politicas"
+        ],
+        "carrinhoVazio": true
+      }
+    }
+  ]
+}

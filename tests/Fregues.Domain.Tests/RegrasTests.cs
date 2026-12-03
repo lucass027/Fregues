@@ -1,5 +1,17 @@
 namespace Fregues.Domain.Tests;
 
+public class TextoTests
+{
+    [Theory]
+    [InlineData("Cândida AÇÃO", "candida acao")]
+    [InlineData("Pão-de-açúcar, 5,5 kg!", "pao de acucar 5,5 kg")]
+    [InlineData("  feijão   ", "feijao")]
+    public void Normaliza_sem_acentos_e_sem_pontuacao(string entrada, string esperado)
+    {
+        Assert.Equal(esperado, Texto.Normalizar(entrada));
+    }
+}
+
 public class ConfirmacaoTests
 {
     [Theory]

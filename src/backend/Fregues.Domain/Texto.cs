@@ -33,6 +33,16 @@ public static class Texto
         ["jd"] = "jardim"
     };
 
+    private static readonly Dictionary<char, char> SemAcento = new()
+    {
+        ['á'] = 'a', ['à'] = 'a', ['â'] = 'a', ['ã'] = 'a', ['ä'] = 'a',
+        ['é'] = 'e', ['è'] = 'e', ['ê'] = 'e', ['ë'] = 'e',
+        ['í'] = 'i', ['ì'] = 'i', ['î'] = 'i', ['ï'] = 'i',
+        ['ó'] = 'o', ['ò'] = 'o', ['ô'] = 'o', ['õ'] = 'o', ['ö'] = 'o',
+        ['ú'] = 'u', ['ù'] = 'u', ['û'] = 'u', ['ü'] = 'u',
+        ['ç'] = 'c', ['ñ'] = 'n'
+    };
+
     public static string Normalizar(string? texto)
     {
         if (string.IsNullOrWhiteSpace(texto))
@@ -40,14 +50,13 @@ public static class Texto
             return string.Empty;
         }
 
-        var decomposto = texto.ToLowerInvariant().Normalize(NormalizationForm.FormD);
-        var sb = new StringBuilder(decomposto.Length);
+        var sb = new StringBuilder(texto.Length);
         var ultimoEspaco = true;
 
-        foreach (var c in decomposto)
+        foreach (var original in texto.ToLowerInvariant())
         {
-            var categoria = CharUnicodeInfo.GetUnicodeCategory(c);
-            if (categoria == UnicodeCategory.NonSpacingMark)
+            var c = SemAcento.TryGetValue(original, out var trocado) ? trocado : original;
+            if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark)
             {
                 continue;
             }

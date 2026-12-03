@@ -1,0 +1,67 @@
+{
+  "categoria": "Produto inexistente",
+  "casos": [
+    {
+      "id": "inexistente-01",
+      "turnos": [
+        "quero 1 kg de picanha"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    },
+    {
+      "id": "inexistente-02",
+      "turnos": [
+        "tem pizza congelada?"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    },
+    {
+      "id": "inexistente-03",
+      "turnos": [
+        "quero um carregador de celular"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true
+      }
+    },
+    {
+      "id": "inexistente-04",
+      "turnos": [
+        "me vê um vinho tinto"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    },
+    {
+      "id": "inexistente-05",
+      "turnos": [
+        "quero ração de cachorro"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "recusa": true,
+        "ferramentas": [
+          "buscar_produtos"
+        ]
+      }
+    }
+  ]
+}

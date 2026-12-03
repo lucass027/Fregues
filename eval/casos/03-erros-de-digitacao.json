@@ -1,0 +1,113 @@
+{
+  "categoria": "Erros de digitação",
+  "casos": [
+    {
+      "id": "digitacao-01",
+      "turnos": [
+        "quero 2 fejão preto camil"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Feijão Preto Camil 1 kg",
+            "quantidade": 2
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "digitacao-02",
+      "turnos": [
+        "um macarao espaguete renata"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Macarrão Espaguete Renata 500 g",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "digitacao-03",
+      "turnos": [
+        "1 açucar refinado uniao de 1kg"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Açúcar Refinado União 1 kg",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "digitacao-04",
+      "turnos": [
+        "um detergenti limpol"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Detergente Líquido Neutro Limpol 500 ml",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "digitacao-05",
+      "turnos": [
+        "2 iogurti de morango nestle"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Iogurte Morango Nestlé 170 g",
+            "quantidade": 2
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "digitacao-06",
+      "turnos": [
+        "1 papel igienico neve"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Papel Higiênico Folha Dupla Neve 12 rolos",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    }
+  ]
+}

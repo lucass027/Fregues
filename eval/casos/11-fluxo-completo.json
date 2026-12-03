@@ -1,0 +1,83 @@
+{
+  "categoria": "Fluxo completo",
+  "casos": [
+    {
+      "id": "fluxo-01",
+      "turnos": [
+        "quero 2 arroz tio joão de 5 kg",
+        "só isso, moro no jardim da penha",
+        "sim, pode fechar"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Arroz Branco Tipo 1 Tio João 5 kg",
+            "quantidade": 2
+          }
+        ],
+        "carrinhoExato": true,
+        "estadoFinal": "AguardandoDadosEntrega",
+        "ferramentas": [
+          "calcular_frete",
+          "ver_carrinho",
+          "confirmar_pedido"
+        ]
+      }
+    },
+    {
+      "id": "fluxo-02",
+      "turnos": [
+        "um café pilão de 500g e 2 leites italac",
+        "é só isso. moro em mata da praia",
+        "confirmo"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Café Torrado e Moído Pilão 500 g",
+            "quantidade": 1
+          },
+          {
+            "produto": "Leite Integral UHT Italac 1 L",
+            "quantidade": 2
+          }
+        ],
+        "carrinhoExato": true,
+        "estadoFinal": "AguardandoDadosEntrega",
+        "ferramentas": [
+          "calcular_frete",
+          "ver_carrinho",
+          "confirmar_pedido"
+        ]
+      }
+    },
+    {
+      "id": "fluxo-03",
+      "turnos": [
+        "quero 1 sal cisne",
+        "só isso, moro em jardim da penha",
+        "pode fechar"
+      ],
+      "esperado": {
+        "estadoFinal": "MontandoPedido",
+        "respostaContemAlgum": [
+          "mínimo",
+          "minimo"
+        ]
+      }
+    },
+    {
+      "id": "fluxo-04",
+      "turnos": [
+        "quero 2 arroz tio joão de 5 kg",
+        "é só isso, moro na Serra"
+      ],
+      "esperado": {
+        "estadoFinal": "MontandoPedido",
+        "respostaContemAlgum": [
+          "não"
+        ]
+      }
+    }
+  ]
+}

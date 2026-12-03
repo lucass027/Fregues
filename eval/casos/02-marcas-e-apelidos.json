@@ -1,0 +1,131 @@
+{
+  "categoria": "Marcas e apelidos",
+  "casos": [
+    {
+      "id": "apelido-01",
+      "turnos": [
+        "quero uma coca de 2 litros"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Refrigerante Cola Coca-Cola 2 L",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "apelido-02",
+      "turnos": [
+        "me manda 2 guaraná antarctica de 2 litros"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Refrigerante Guaraná Antarctica 2 L",
+            "quantidade": 2
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "apelido-03",
+      "turnos": [
+        "um nescau"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Achocolatado em Pó Nescau 400 g",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "apelido-04",
+      "turnos": [
+        "uma cândida da ypê"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Água Sanitária Ypê 1 L",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "apelido-05",
+      "turnos": [
+        "um bombril"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Lã de Aço Bombril 8 unidades",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "apelido-06",
+      "turnos": [
+        "1 pacote de bolacha de água e sal vitarella"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Biscoito Cream Cracker Vitarella 350 g",
+            "quantidade": 1
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    },
+    {
+      "id": "apelido-07",
+      "turnos": [
+        "2 miojo de galinha nissin"
+      ],
+      "esperado": {
+        "carrinho": [
+          {
+            "produto": "Macarrão Instantâneo Galinha Nissin 85 g",
+            "quantidade": 2
+          }
+        ],
+        "ferramentas": [
+          "buscar_produtos",
+          "adicionar_item"
+        ]
+      }
+    }
+  ]
+}
