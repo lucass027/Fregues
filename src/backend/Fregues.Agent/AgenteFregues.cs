@@ -22,7 +22,7 @@ public record RespostaAgente(
 
 public class OpcoesAgente
 {
-    public int MaximoIteracoes { get; set; } = 6;
+    public int MaximoIteracoes { get; set; } = 12;
     public int TurnosNoContexto { get; set; } = 6;
     public bool CorrigirValoresSemOrigem { get; set; } = true;
 }
@@ -78,6 +78,8 @@ public class AgenteFregues
 
         string? texto = null;
         LlmMensagem? correcao = null;
+        var pediuReescrita = false;
+        var versaoAntes = sessao.Carrinho.Versao;
 
         for (var iteracao = 0; iteracao < _opcoes.MaximoIteracoes; iteracao++)
         {
@@ -102,10 +104,17 @@ public class AgenteFregues
                 continue;
             }
 
-            var candidato = string.IsNullOrWhiteSpace(resposta.Texto) ? MensagemFalha : resposta.Texto.Trim();
+            var candidato = Limpar(resposta.Texto);
+            if (RespostaQuebrada(candidato) && !pediuReescrita)
+            {
+                correcao = LlmMensagem.Sistema("Sua última resposta saiu com texto quebrado. Responda de novo em português, com frases curtas e sem reticências repetidas.");
+                pediuReescrita = true;
+                continue;
+            }
+
             semOrigem = VerificadorPrecos.ValoresSemOrigem(candidato, sessao.SaidasDeFerramentas);
 
-            if (semOrigem.Count > 0 && _opcoes.CorrigirValoresSemOrigem && correcao is null)
+            if (semOrigem.Count > 0 && _opcoes.CorrigirValoresSemOrigem && !corrigiu)
             {
                 correcao = LlmMensagem.Sistema(
                     $"Atenção: sua resposta citou {string.Join(", ", semOrigem.Select(Moeda.Formatar))}, valor que não veio de nenhuma ferramenta. " +
@@ -114,19 +123,16 @@ public class AgenteFregues
                 continue;
             }
 
-            texto = candidato;
+            texto = RespostaQuebrada(candidato) ? null : candidato;
             break;
         }
 
-        texto ??= MensagemFalha;
+        texto ??= sessao.Carrinho.Versao != versaoAntes ? ResumoDoCarrinho(sessao.Carrinho) : MensagemFalha;
+        semOrigem = VerificadorPrecos.ValoresSemOrigem(texto, sessao.SaidasDeFerramentas);
 
-        if (corrigiu)
+        if (corrigiu && semOrigem.Count == 0)
         {
-            semOrigem = VerificadorPrecos.ValoresSemOrigem(texto, sessao.SaidasDeFerramentas);
-            if (semOrigem.Count == 0)
-            {
-                sessao.Metricas.AlucinacoesCorrigidas++;
-            }
+            sessao.Metricas.AlucinacoesCorrigidas++;
         }
 
         if (semOrigem.Count > 0)
@@ -157,6 +163,39 @@ public class AgenteFregues
             semOrigem,
             corrigiu && semOrigem.Count == 0,
             estadoAntes == EstadoSessao.MontandoPedido && sessao.Estado == EstadoSessao.AguardandoDadosEntrega);
+    }
+
+    public static bool RespostaQuebrada(string texto)
+    {
+        if (texto.Length > 1500)
+        {
+            return true;
+        }
+
+        var reticencias = texto.Split("...").Length - 1 + texto.Count(c => c == '…');
+        if (reticencias >= 6 || texto.Contains("Oops", StringComparison.OrdinalIgnoreCase) || texto.Contains("Sorry", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        return texto.Length > 40 && texto.Count(char.IsLetterOrDigit) < texto.Length * 0.45;
+    }
+
+    private static string Limpar(string? texto)
+    {
+        if (string.IsNullOrWhiteSpace(texto))
+        {
+            return MensagemFalha;
+        }
+
+        var limpo = new string(texto.Where(c => c is not ('\u200B' or '\u200C' or '\u200D' or '\u2060' or '\uFEFF')).ToArray()).Trim();
+        return limpo.Length == 0 ? MensagemFalha : limpo;
+    }
+
+    private static string ResumoDoCarrinho(Carrinho carrinho)
+    {
+        var linhas = carrinho.Itens.Select(i => $"- {Carrinho.FormatarQuantidade(i.Quantidade, i.Unidade)} {i.Nome}: {Moeda.Formatar(i.Total)}");
+        return $"Seu carrinho agora:\n{string.Join('\n', linhas)}\nSubtotal: {Moeda.Formatar(carrinho.Subtotal)}\nQuer mais alguma coisa? Quando terminar, me diga o seu bairro.";
     }
 
     private List<LlmMensagem> MontarContexto(SessaoChat sessao, LlmMensagem? correcao)

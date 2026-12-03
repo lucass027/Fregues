@@ -44,6 +44,7 @@ public class ExecutorFerramentas
             DefinicoesFerramentas.ConsultarProduto => ConsultarProduto(argumentos),
             DefinicoesFerramentas.AdicionarItem => AdicionarItem(sessao, argumentos),
             DefinicoesFerramentas.RemoverItem => RemoverItem(sessao, argumentos),
+            DefinicoesFerramentas.AlterarQuantidade => AlterarQuantidade(sessao, argumentos),
             DefinicoesFerramentas.VerCarrinho => VerCarrinho(sessao),
             DefinicoesFerramentas.CalcularFrete => CalcularFrete(sessao, argumentos),
             DefinicoesFerramentas.ConsultarPoliticas => ConsultarPoliticas(argumentos),
@@ -94,10 +95,63 @@ public class ExecutorFerramentas
             });
         }
 
+        var exatos = resultados.Where(r => r.CobreTodosOsTermos).ToList();
+        var exato = exatos.Count == 1 ? exatos[0].Produto : null;
+        var emFalta = exato is { TemEstoque: false } || resultados.All(r => !r.Produto.TemEstoque);
+        var alternativas = emFalta ? Alternativas(exato ?? resultados[0].Produto) : new List<object>();
+
         return Ok(new
         {
-            resultados = resultados.Select(r => DescreverProduto(r.Produto))
+            resultados = resultados.Select(r => DescreverProduto(r.Produto)),
+            correspondenciaExata = exato?.Id,
+            alternativasDisponiveis = alternativas.Count > 0 ? alternativas : null,
+            aviso = emFalta
+                ? "O produto pedido está sem estoque. Avise o cliente e, se quiser sugerir algo, use apenas alternativasDisponiveis, sem adicionar antes de ele escolher."
+                : null
         });
+    }
+
+    private static readonly HashSet<string> Unidades = new() { "l", "ml", "g", "kg", "unidades", "unidade", "rolos", "caixas" };
+
+    private List<object> Alternativas(Produto emFalta)
+    {
+        var marca = new HashSet<string>(Texto.Tokens(emFalta.Marca));
+        var termoBase = string.Join(' ', Texto.Tokens(emFalta.Nome)
+            .Where(t => !marca.Contains(t) && !t.Any(char.IsDigit) && !Unidades.Contains(t))
+            .Take(3));
+
+        return _catalogo.Buscar(termoBase, 10)
+            .Select(r => r.Produto)
+            .Where(p => p.TemEstoque && p.Id != emFalta.Id && p.Categoria == emFalta.Categoria)
+            .Take(3)
+            .Select(DescreverProduto)
+            .ToList();
+    }
+
+    private ResultadoFerramenta AlterarQuantidade(SessaoChat sessao, JsonElement argumentos)
+    {
+        if (sessao.Estado != EstadoSessao.MontandoPedido)
+        {
+            return Erro("O pedido já foi confirmado e não pode mais ser alterado nesta conversa.");
+        }
+
+        var id = LerInteiro(argumentos, "produto_id");
+        var quantidade = LerDecimal(argumentos, "quantidade");
+        if (id is null || quantidade is null)
+        {
+            return Erro("Informe produto_id e quantidade.");
+        }
+
+        var produto = _catalogo.ObterPorId(id.Value);
+        if (produto is null)
+        {
+            return Erro("Produto não encontrado. Use buscar_produtos para achar o id.");
+        }
+
+        var resultado = sessao.Carrinho.DefinirQuantidade(produto, quantidade.Value);
+        return resultado.Sucesso
+            ? Ok(new { ok = true, mensagem = resultado.Mensagem, carrinho = ResumoCarrinho(sessao) })
+            : Erro(resultado.Mensagem);
     }
 
     private ResultadoFerramenta ConsultarProduto(JsonElement argumentos)

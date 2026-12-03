@@ -14,7 +14,7 @@ public class OpcoesGroq
     public string ApiKey { get; set; } = string.Empty;
     public string BaseUrl { get; set; } = "https://api.groq.com/openai/v1";
     public string Modelo { get; set; } = "openai/gpt-oss-120b";
-    public double Temperatura { get; set; } = 0.3;
+    public double Temperatura { get; set; } = 1.0;
     public string EsforcoRaciocinio { get; set; } = "low";
     public int MaximoTokensResposta { get; set; } = 900;
     public int MaximoTentativas { get; set; } = 4;

@@ -1,12 +1,13 @@
 namespace Fregues.Domain;
 
-public record ResultadoBusca(Produto Produto, double Pontuacao);
+public record ResultadoBusca(Produto Produto, double Pontuacao, bool CobreTodosOsTermos = false);
 
 public static class BuscaProdutos
 {
     private const double CoberturaMinima = 0.6;
     private const double SimilaridadeMinima = 0.75;
     private const int TamanhoMinimoParaErroDeDigitacao = 5;
+    private const double CorrespondenciaPorTermo = 0.8;
 
     public static IReadOnlyList<ResultadoBusca> Buscar(IEnumerable<Produto> produtos, string termo, int maximo = 5)
     {
@@ -23,10 +24,13 @@ public static class BuscaProdutos
         {
             var tokensProduto = TokensDoProduto(produto);
             var soma = 0.0;
+            var menor = 1.0;
 
             foreach (var token in tokensBusca)
             {
-                soma += MelhorCorrespondencia(token, tokensProduto);
+                var nota = MelhorCorrespondencia(token, tokensProduto);
+                soma += nota;
+                menor = Math.Min(menor, nota);
             }
 
             var cobertura = soma / tokensBusca.Count;
@@ -41,7 +45,7 @@ public static class BuscaProdutos
                 ? 0.15
                 : 0.0;
 
-            resultados.Add(new ResultadoBusca(produto, Math.Round(cobertura + bonusApelido, 4)));
+            resultados.Add(new ResultadoBusca(produto, Math.Round(cobertura + bonusApelido, 4), menor >= CorrespondenciaPorTermo));
         }
 
         return resultados

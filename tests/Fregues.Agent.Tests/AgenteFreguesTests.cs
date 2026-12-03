@@ -108,7 +108,7 @@ public class AgenteFreguesTests
     public async Task Para_depois_do_limite_de_iteracoes()
     {
         var llm = new LlmRoteirizado();
-        for (var i = 0; i < 6; i++)
+        for (var i = 0; i < 12; i++)
         {
             llm.Ferramenta(DefinicoesFerramentas.VerCarrinho);
         }
@@ -116,7 +116,7 @@ public class AgenteFreguesTests
         var resposta = await Apoio.Agente(llm).ProcessarAsync(Apoio.Sessao(), "oi");
 
         Assert.Equal(AgenteFregues.MensagemFalha, resposta.Texto);
-        Assert.Equal(6, resposta.ChamadasLlm);
+        Assert.Equal(12, resposta.ChamadasLlm);
     }
 
     [Fact]
@@ -159,5 +159,68 @@ public class AgenteFreguesTests
         Assert.Equal(2, sessao.Metricas.ChamadasLlm);
         Assert.Equal(200, sessao.Metricas.TokensEntrada);
         Assert.Single(sessao.Metricas.LatenciasMs);
+    }
+
+    [Fact]
+    public async Task Mostra_o_carrinho_quando_o_limite_acaba_depois_de_alterar_o_carrinho()
+    {
+        var catalogo = Apoio.Catalogo();
+        var arroz = Apoio.PrimeiroComEstoque(catalogo, "arroz camil 5 kg");
+        var llm = new LlmRoteirizado().Ferramenta(DefinicoesFerramentas.AdicionarItem, new { produto_id = arroz.Id, quantidade = 1 });
+        for (var i = 0; i < 11; i++)
+        {
+            llm.Ferramenta(DefinicoesFerramentas.VerCarrinho);
+        }
+
+        var resposta = await Apoio.Agente(llm, catalogo).ProcessarAsync(Apoio.Sessao(), "quero arroz camil 5 kg");
+
+        Assert.StartsWith("Seu carrinho agora:", resposta.Texto);
+        Assert.Contains(arroz.Nome, resposta.Texto);
+        Assert.Empty(resposta.ValoresSemOrigem);
+    }
+
+    [Fact]
+    public async Task Pede_para_reescrever_resposta_quebrada()
+    {
+        var llm = new LlmRoteirizado()
+            .Texto("Oops...... ...... ...... ......")
+            .Texto("Temos arroz, sim.");
+
+        var resposta = await Apoio.Agente(llm).ProcessarAsync(Apoio.Sessao(), "tem arroz?");
+
+        Assert.Equal("Temos arroz, sim.", resposta.Texto);
+        Assert.Contains(llm.Recebidas[1], m => m.Papel == PapelMensagem.Sistema && m.Conteudo!.Contains("texto quebrado"));
+    }
+
+    [Fact]
+    public async Task Nao_mostra_resposta_quebrada_ao_cliente()
+    {
+        var llm = new LlmRoteirizado()
+            .Texto("Oops...... ......")
+            .Texto("Sorry...... ......");
+
+        var resposta = await Apoio.Agente(llm).ProcessarAsync(Apoio.Sessao(), "tem arroz?");
+
+        Assert.Equal(AgenteFregues.MensagemFalha, resposta.Texto);
+    }
+
+    [Fact]
+    public async Task Remove_caracteres_invisiveis_da_resposta()
+    {
+        var llm = new LlmRoteirizado().Texto("\u200BOlá!\u200B");
+
+        var resposta = await Apoio.Agente(llm).ProcessarAsync(Apoio.Sessao(), "oi");
+
+        Assert.Equal("Olá!", resposta.Texto);
+    }
+
+    [Theory]
+    [InlineData("Coloquei 1 arroz no carrinho. Quer mais alguma coisa?", false)]
+    [InlineData("Oops… I made a mistake.", true)]
+    [InlineData("Claro... vou ver... um momento... certo... pronto... ok... ", true)]
+    [InlineData("**** ---- **** ---- **** ---- **** ---- **** ----", true)]
+    public void Detecta_resposta_quebrada(string texto, bool quebrada)
+    {
+        Assert.Equal(quebrada, AgenteFregues.RespostaQuebrada(texto));
     }
 }

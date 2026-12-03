@@ -103,4 +103,42 @@ public class CarrinhoTests
 
         Assert.Equal(4.99m, carrinho.Itens[0].PrecoUnitario);
     }
+
+    [Fact]
+    public void Define_a_quantidade_total_de_um_item()
+    {
+        var carrinho = new Carrinho();
+        var produto = Dados.Produto(preco: 5m, estoque: 20);
+        carrinho.Adicionar(produto, 2);
+
+        var resultado = carrinho.DefinirQuantidade(produto, 5);
+
+        Assert.True(resultado.Sucesso);
+        Assert.Equal(5, Assert.Single(carrinho.Itens).Quantidade);
+    }
+
+    [Fact]
+    public void Quantidade_zero_remove_o_item()
+    {
+        var carrinho = new Carrinho();
+        var produto = Dados.Produto(estoque: 20);
+        carrinho.Adicionar(produto, 2);
+
+        carrinho.DefinirQuantidade(produto, 0);
+
+        Assert.True(carrinho.Vazio);
+    }
+
+    [Fact]
+    public void Definir_quantidade_respeita_o_estoque()
+    {
+        var carrinho = new Carrinho();
+        var produto = Dados.Produto(estoque: 3);
+        carrinho.Adicionar(produto, 1);
+
+        var resultado = carrinho.DefinirQuantidade(produto, 4);
+
+        Assert.False(resultado.Sucesso);
+        Assert.Equal(1, Assert.Single(carrinho.Itens).Quantidade);
+    }
 }

@@ -91,6 +91,41 @@ public class Carrinho
         return ResultadoOperacao.Ok($"{FormatarQuantidade(quantidade, produto.Unidade)} de {produto.Nome} adicionado ao carrinho.");
     }
 
+    public ResultadoOperacao DefinirQuantidade(Produto produto, decimal quantidade)
+    {
+        if (quantidade == 0)
+        {
+            return Remover(produto.Id);
+        }
+
+        var validacao = ValidarQuantidade(produto, quantidade);
+        if (!validacao.Sucesso)
+        {
+            return validacao;
+        }
+
+        var limite = produto.VendidoPorQuilo ? MaximoQuilosPorItem : MaximoUnidadesPorItem;
+        if (quantidade > limite)
+        {
+            return ResultadoOperacao.Falha($"O limite por pedido é {limite.ToString("0.##", Moeda.FormatoBrasileiro)} {UnidadeLimite(produto)} deste produto.");
+        }
+
+        if (quantidade > produto.Estoque)
+        {
+            return ResultadoOperacao.Falha($"Só há {produto.Estoque.ToString("0.##", Moeda.FormatoBrasileiro)} {UnidadeLimite(produto)} de {produto.Nome} em estoque.");
+        }
+
+        var existente = _itens.FirstOrDefault(i => i.ProdutoId == produto.Id);
+        if (existente is null)
+        {
+            return Adicionar(produto, quantidade);
+        }
+
+        existente.Quantidade = quantidade;
+        Versao++;
+        return ResultadoOperacao.Ok($"Quantidade de {produto.Nome} alterada para {FormatarQuantidade(quantidade, produto.Unidade)}.");
+    }
+
     public ResultadoOperacao Remover(int produtoId)
     {
         var item = _itens.FirstOrDefault(i => i.ProdutoId == produtoId);

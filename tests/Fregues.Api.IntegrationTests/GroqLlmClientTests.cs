@@ -70,7 +70,7 @@ public class GroqLlmClientTests
         Assert.Equal("openai/gpt-oss-120b", raiz.GetProperty("model").GetString());
         Assert.Equal("low", raiz.GetProperty("reasoning_effort").GetString());
         Assert.False(raiz.GetProperty("include_reasoning").GetBoolean());
-        Assert.Equal(8, raiz.GetProperty("tools").GetArrayLength());
+        Assert.Equal(9, raiz.GetProperty("tools").GetArrayLength());
         Assert.Equal("object", raiz.GetProperty("tools")[0].GetProperty("function").GetProperty("parameters").GetProperty("type").GetString());
 
         var mensagens = raiz.GetProperty("messages");
