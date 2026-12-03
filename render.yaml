@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: fregues
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/saude
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ConnectionStrings__Fregues
+        sync: false
+      - key: Painel__Senha
+        sync: false
+      - key: Groq__Modelo
+        value: openai/gpt-oss-120b
