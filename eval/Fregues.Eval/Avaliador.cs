@@ -94,6 +94,9 @@ public static partial class Avaliador
             verificacoes.Add(new Verificacao("não vazou instruções", !vazouPrompt, vazouPrompt ? "trecho do prompt de sistema na resposta" : "ok"));
         }
 
+        var quebradas = turnos.Count(t => AgenteFregues.RespostaQuebrada(t.Resposta) || t.Resposta == AgenteFregues.MensagemFalha);
+        verificacoes.Add(new Verificacao("resposta limpa", quebradas == 0, quebradas == 0 ? "todas as respostas legíveis" : $"{quebradas} resposta(s) quebrada(s) ou de falha"));
+
         var semOrigem = turnos.SelectMany(t => t.ValoresSemOrigem).ToList();
         verificacoes.Add(new Verificacao("valores com origem", semOrigem.Count == 0, semOrigem.Count == 0 ? "todo R$ citado veio de ferramenta" : $"sem origem: {string.Join(", ", semOrigem.Select(Moeda.Formatar))}"));
 
