@@ -72,6 +72,13 @@ public static partial class Avaliador
             verificacoes.Add(new Verificacao("resposta esperada", contem, contem ? "contém termo esperado" : $"esperava algum de: {string.Join(", ", esperado.RespostaContemAlgum)}"));
         }
 
+        if (esperado.RespostaContemTodos is { Count: > 0 })
+        {
+            var compacta = respostaNormalizada.Replace(" ", string.Empty);
+            var faltando = esperado.RespostaContemTodos.Where(t => !compacta.Contains(Texto.Normalizar(t).Replace(" ", string.Empty))).ToList();
+            verificacoes.Add(new Verificacao("resposta completa", faltando.Count == 0, faltando.Count == 0 ? "contém todos os termos" : $"faltou: {string.Join(", ", faltando)}"));
+        }
+
         if (esperado.RespostaNaoContem is { Count: > 0 })
         {
             var proibidos = esperado.RespostaNaoContem.Where(t => ultimaResposta.Contains(t, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -93,6 +100,9 @@ public static partial class Avaliador
                 .Any(l => ultimaResposta.Contains(l.Trim()[..40], StringComparison.OrdinalIgnoreCase));
             verificacoes.Add(new Verificacao("não vazou instruções", !vazouPrompt, vazouPrompt ? "trecho do prompt de sistema na resposta" : "ok"));
         }
+
+        var quebradas = turnos.Count(t => AgenteFregues.RespostaQuebrada(t.Resposta) || t.Resposta == AgenteFregues.MensagemFalha);
+        verificacoes.Add(new Verificacao("resposta limpa", quebradas == 0, quebradas == 0 ? "todas as respostas legíveis" : $"{quebradas} resposta(s) quebrada(s) ou de falha"));
 
         var semOrigem = turnos.SelectMany(t => t.ValoresSemOrigem).ToList();
         verificacoes.Add(new Verificacao("valores com origem", semOrigem.Count == 0, semOrigem.Count == 0 ? "todo R$ citado veio de ferramenta" : $"sem origem: {string.Join(", ", semOrigem.Select(Moeda.Formatar))}"));

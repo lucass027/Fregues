@@ -26,11 +26,11 @@ Decisões tomadas por mim nas perguntas feitas pela IA antes de começar:
 | Parte | Arquivos | Como validei |
 | --- | --- | --- |
 | Catálogo simulado e políticas da loja | `data/seed/` | Revisão dos produtos, preços e bairros |
-| Regras de negócio | `src/backend/Fregues.Domain/` | 68 testes unitários |
-| Agente com tool calling e prompt de sistema | `src/backend/Fregues.Agent/` | 18 testes com LLM roteirizado |
+| Regras de negócio | `src/backend/Fregues.Domain/` | 83 testes unitários |
+| Agente com tool calling e prompt de sistema | `src/backend/Fregues.Agent/` | 31 testes com LLM roteirizado |
 | API, banco e cliente do Groq | `src/backend/Fregues.Api/`, `src/backend/Fregues.Infrastructure/` | 21 testes de integração e teste manual com o modo simulado |
-| Frontend (chat e painel) | `src/frontend/` | 9 testes com Vitest e conferência visual |
-| Eval com 61 casos | `eval/` | Execução no modo simulado (linha de base) e com o Groq |
+| Frontend (chat e painel) | `src/frontend/` | 10 testes com Vitest e conferência visual |
+| Eval com 62 casos | `eval/` | Execução no modo simulado (linha de base) e com o Groq |
 | Deploy e CI | `Dockerfile`, `render.yaml`, `.github/workflows/ci.yml` | Publicação no Render |
 | Documentação | `README.md`, `docs/` | Leitura e ajustes |
 
@@ -56,3 +56,49 @@ O que mudou:
 - regra 3 do prompt de sistema: só adiciona quando marca e tamanho estão definidos; se a resposta ainda servir para mais de uma opção, pergunta de novo;
 - regra 1: sem negrito nem asteriscos; o chat também passou a mostrar `**texto**` como negrito, por segurança;
 - novo caso `ambiguo-04` no eval, reproduzindo a conversa, e novo teste do frontend para o negrito.
+
+## 03/12/2026 — correções a partir do eval v1
+
+Prompt usado, enviando os arquivos gerados pelo eval com o Groq:
+
+> "Aqui estão os arquivos pelo eval"
+
+O eval v1 com o gpt-oss-120b passou em 51 de 60 casos. A análise das falhas e as correções estão em `docs/impacto/analise-de-impacto.md`. Em resumo:
+
+- `buscar_produtos` devolve `correspondenciaExata` e `alternativasDisponiveis`; o prompt manda adicionar direto quando o pedido é inequívoco e sugerir só alternativas que vieram da ferramenta;
+- nova ferramenta `alterar_quantidade` e regra 12 do prompt (agir no mesmo turno, sem prometer);
+- temperatura 1,0, limite de 12 chamadas por turno, detector de resposta quebrada com reescrita e resumo do carrinho em C# como último recurso;
+- o eval ganhou a verificação "resposta limpa" e o texto da correção de preços no relatório ficou mais preciso;
+- 25 testes novos (132 no backend).
+
+Falta rodar o eval v2 e preencher a coluna correspondente.
+
+## 03/12/2026 — arroz só em 1 kg
+
+Prompt usado, depois de testar de novo no deploy:
+
+> "Ele só disse que tem duas marcas de 1 kg. Porém não dá mais de uma opção de gramatura diferente."
+
+A busca por "sacos de arroz" não devolvia nada, porque "sacos" contava como termo obrigatório. Sem resultado, o modelo seguia por conta própria e mostrava só parte das opções.
+
+O que mudou:
+
+- "saco", "pote", "fardo", "bandeja" e variações viraram palavras vazias na busca, como já eram "pacote" e "caixa";
+- quando mais de um produto serve, `buscar_produtos` devolve um aviso que lista as marcas e os tamanhos disponíveis;
+- regra 3 do prompt: não acrescentar à busca marca ou tamanho que o cliente não disse, e mostrar todas as marcas e tamanhos que vieram;
+- o eval ganhou a verificação "resposta completa" (todos os termos, não só um) e o caso `ambiguo-05`; o `ambiguo-04` passou a exigir 1 kg e 5 kg na resposta.
+
+## 03/12/2026 — nova aparência e nome da loja
+
+Prompt usado:
+
+> "Tem como você melhorar o HTML da página e trocar o nome de \"Mercado Bom Preço\" para só \"Mercado\", porém com uma imagem de mercado no fundo bem profissional?"
+
+O que mudou:
+
+- a loja passou a se chamar "Mercado" (`data/seed/loja.json`, título da página e testes);
+- foto de corredor de supermercado ao fundo (Fikri Rasyid, Unsplash, carregada direto do CDN do Unsplash), com um véu verde-escuro para manter o contraste;
+- nome da loja em letra condensada e pesada, como placa de fachada, com a fonte Archivo instalada pelo npm;
+- total do carrinho em etiqueta amarela de preço; aviso de IA dentro do cartão da conversa;
+- a conversa cabe na tela no computador, e no celular as sugestões viram uma linha que desliza para o lado;
+- a rolagem automática passou a mexer só na lista de mensagens, sem empurrar a página.

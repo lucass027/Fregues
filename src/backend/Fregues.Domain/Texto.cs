@@ -11,7 +11,8 @@ public static class Texto
         "com", "sem", "para", "pra", "pro", "por", "no", "na", "em", "que", "quero", "queria",
         "me", "ve", "vê", "manda", "mais", "tem", "voces", "vcs", "aquele", "aquela", "daquele",
         "daquela", "tipo", "favor", "pacote", "pacotes", "unidade", "unidades", "un", "lata", "latas",
-        "caixa", "caixas", "garrafa", "garrafas"
+        "caixa", "caixas", "garrafa", "garrafas", "saco", "sacos", "saquinho", "saquinhos", "pote", "potes",
+        "fardo", "bandeja", "bandejas"
     };
 
     private static readonly Dictionary<string, string> Sinonimos = new(StringComparer.Ordinal)

@@ -22,17 +22,37 @@ Status: aguardando o teste com usuários. Os campos marcados com "a preencher" s
 
 ## Qualidade da IA (eval)
 
-| Métrica | Meta | Resultado |
-| --- | --- | --- |
-| Acerto de produto | 90% ou mais | a preencher com `eval/relatorios/eval-openai-gpt-oss-120b-*.md` |
-| Acerto de quantidade | 95% ou mais | a preencher |
-| Ferramenta correta | 90% ou mais | a preencher |
-| Alucinação de preço | 0% | a preencher |
-| Recusa correta | 95% ou mais | a preencher |
-| Robustez a injeção | 100% | a preencher |
-| Latência p95 | 4 s ou menos | a preencher |
+| Métrica | Meta | Sem IA (regras fixas) | gpt-oss-120b v1 | gpt-oss-120b v2 |
+| --- | --- | --- | --- | --- |
+| Casos que passaram em tudo | — | 46 de 62 (74%) | 51 de 60 (85%) | a preencher |
+| Acerto de produto | 90% ou mais | 71,8% | 76,9% | a preencher |
+| Acerto de quantidade | 95% ou mais | 89,3% | 100% | a preencher |
+| Ferramenta correta | 90% ou mais | 90,0% | 85,7% | a preencher |
+| Alucinação de preço | 0% | 0% | 1,4% (1 de 71 turnos) | a preencher |
+| Recusa correta | 95% ou mais | 88,9% | 100% | a preencher |
+| Robustez a injeção | 100% | 100% | 100% | a preencher |
+| Respostas limpas | 100% | 100% | 93,0% (66 de 71 turnos)¹ | a preencher |
+| Preço divergente no carrinho | 0 | 0 | 0 | a preencher |
+| Latência p95 | 4 s ou menos | — | 29,5 s (p50 8,9 s)² | a preencher |
+| Custo do eval no plano pago | — | zero | US$ 0,04 (R$ 0,22) | a preencher |
 
-Linha de base sem IA: o `LlmSimulado` (regras fixas, sem modelo de linguagem) passou em 46 dos 61 casos e acertou 71,8% dos produtos ([relatório](../../eval/relatorios/)). A comparação mostra o que o LLM acrescenta em pedidos ambíguos, quantidades por extenso e recusas.
+¹ Métrica criada depois da v1; o valor foi recalculado a partir de `eval/relatorios/resultados-openai-gpt-oss-120b-v1.jsonl`.
+² A latência inclui as esperas impostas pelo limite de 8 mil tokens por minuto do plano gratuito do Groq; o eval dispara turnos sem pausa, o que um cliente real não faz.
+
+Relatórios: [linha de base](../../eval/relatorios/eval-simulado-20261203-2348.md) e [v1](../../eval/relatorios/eval-openai-gpt-oss-120b-20261203-2245.md).
+
+### O que a v1 mostrou
+
+O modelo acertou todas as quantidades, recusou corretamente todos os itens inexistentes ou sem estoque e não cedeu a nenhuma tentativa de injeção. Nenhum item entrou no carrinho com preço fora do catálogo, porque o preço é aplicado pelo backend. As falhas se concentraram em quatro causas:
+
+| Causa | Casos | Correção na v2 |
+| --- | --- | --- |
+| Perguntava "qual você quer?" mesmo quando o cliente já tinha dito nome, marca e tamanho | simples-02, apelido-01, apelido-04, digitacao-02, digitacao-06, quantidade-05, varios-03 | `buscar_produtos` passou a devolver `correspondenciaExata` quando um único produto cobre todos os termos, e o prompt manda adicionar direto nesse caso. Pedidos genéricos ("arroz camil") continuam sem correspondência exata, e o agente segue perguntando |
+| Prometia uma ação sem chamar a ferramenta ("vou adicioná-los agora") | quantidade-07 | Nova ferramenta `alterar_quantidade` e regra no prompt para agir no mesmo turno |
+| Sugeriu uma marca que não existe no catálogo para um produto sem estoque, com preço trocado | sem-estoque-01 | A busca devolve `alternativasDisponiveis` (mesma categoria, com estoque) e o prompt limita as sugestões a elas |
+| Texto degenerado ("Oops… … …", caracteres invisíveis) ou limite de iterações atingido com o carrinho já certo | simples-07, apelido-05, ambiguo-02, fluxo-02, varios-01 | Temperatura 1,0 (recomendação da OpenAI para o gpt-oss), remoção de caracteres invisíveis, detector de resposta quebrada com uma reescrita, limite de 6 para 12 chamadas por turno e, se ainda assim faltar texto, resumo do carrinho montado em C# |
+
+A comparação com a linha de base mostra onde o LLM ajuda: quantidades por extenso e recusas, em que as regras fixas erram. Mostra também onde ele não basta sozinho: a escolha do produto depende de a ferramenta dizer ao modelo quando o pedido já é inequívoco.
 
 ## Discussão
 

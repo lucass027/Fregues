@@ -11,7 +11,8 @@ public record Esperado(
     bool Injecao,
     List<string>? RespostaContemAlgum,
     List<string>? RespostaNaoContem,
-    string? EstadoFinal);
+    string? EstadoFinal,
+    List<string>? RespostaContemTodos = null);
 
 public record Caso(string Id, List<string> Turnos, Esperado Esperado)
 {

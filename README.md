@@ -46,27 +46,28 @@ O LLM nunca acessa o banco. Ele só pode pedir ferramentas, que o backend execut
 
 | Ferramenta | O que faz | Regra aplicada pelo backend |
 | --- | --- | --- |
-| `buscar_produtos(termo)` | Até 5 produtos parecidos, com preço e estoque | Só itens ativos; avisa quando não há resultado |
+| `buscar_produtos(termo)` | Até 5 produtos parecidos, com preço e estoque | Só itens ativos; marca a `correspondenciaExata` quando um único produto bate com todos os termos (nome, marca e tamanho); quando o pedido está sem estoque, devolve `alternativasDisponiveis` da mesma categoria |
 | `consultar_produto(id)` | Preço e estoque atuais | Preço citado vem sempre daqui ou da busca |
 | `adicionar_item(id, qtd)` | Soma ao carrinho | Valida estoque, limite por item e fração por kg; ignora qualquer preço enviado |
+| `alterar_quantidade(id, qtd)` | Troca a quantidade total de um item | Mesmas validações de `adicionar_item`; quantidade 0 remove |
 | `remover_item(id)` | Remove do carrinho | Só itens do próprio carrinho |
 | `ver_carrinho()` | Itens, subtotal, frete e total | Total calculado em C#; marca o resumo como mostrado |
 | `calcular_frete(bairro)` | Taxa por bairro | Bairro fora da área retorna recusa |
 | `consultar_politicas(pergunta)` | Horário, pagamento, entrega, trocas | Resposta limitada ao trecho recuperado (RAG sobre as políticas) |
 | `confirmar_pedido()` | Fecha o pedido | Exige pedido mínimo, bairro, resumo atualizado num turno anterior e confirmação explícita |
 
-Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio de uma ferramenta; se não veio, o agente pede uma reescrita ao modelo. Detalhes em [docs/ia-responsavel.md](docs/ia-responsavel.md) e nas [decisões técnicas](docs/decisoes/).
+Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio de uma ferramenta; se não veio, o agente pede uma reescrita ao modelo. Respostas com texto degenerado (reticências repetidas, caracteres invisíveis, "Oops") também pedem uma reescrita e nunca chegam ao cliente; se o carrinho mudou no turno, o cliente vê o resumo do carrinho montado em C#. Detalhes em [docs/ia-responsavel.md](docs/ia-responsavel.md) e nas [decisões técnicas](docs/decisoes/).
 
 ## Stack
 
 | Camada | Tecnologia |
 | --- | --- |
 | Backend | C# / ASP.NET Core 10 (minimal APIs), EF Core |
-| Frontend | React 19 + Vite, servido pela própria API |
+| Frontend | React 19 + Vite, servido pela própria API; fonte Archivo (auto-hospedada) e foto de fundo de [Fikri Rasyid no Unsplash](https://unsplash.com/photos/pile-of-grocery-items-ezeC8-clZSs) (Licença Unsplash) |
 | LLM | Groq — `openai/gpt-oss-120b` com tool calling |
 | Banco | PostgreSQL no Neon (produção) e SQLite (desenvolvimento e testes) |
 | Testes | xUnit, WebApplicationFactory, Vitest, React Testing Library |
-| Eval | Runner console em C# com 61 casos anotados |
+| Eval | Runner console em C# com 62 casos anotados |
 | Deploy | Render (Docker, plano gratuito) |
 | CI | GitHub Actions |
 
@@ -114,14 +115,14 @@ Nunca faça commit de chaves ou strings de conexão.
 ## Testes automatizados
 
 ```bash
-dotnet test Fregues.sln           # 107 testes: domínio, agente, cliente do Groq e integração da API
+dotnet test Fregues.sln           # 135 testes: domínio, agente, cliente do Groq e integração da API
 cd src/frontend && npm test       # 10 testes do chat e do painel
 ```
 
 | Projeto | O que cobre |
 | --- | --- |
 | `tests/Fregues.Domain.Tests` | Busca com apelidos e erros de digitação, carrinho, estoque, frete, políticas, confirmação, verificador de preços, pedido |
-| `tests/Fregues.Agent.Tests` | Laço de ferramentas com LLM roteirizado, regras de confirmação, preço enviado pelo LLM ignorado, correção de alucinação, limite de iterações |
+| `tests/Fregues.Agent.Tests` | Laço de ferramentas com LLM roteirizado, regras de confirmação, preço enviado pelo LLM ignorado, correção de alucinação, resposta quebrada, limite de iterações, correspondência exata, alternativas sem estoque e troca de quantidade |
 | `tests/Fregues.Api.IntegrationTests` | Chat, pedido completo com baixa de estoque, validações, autenticação do painel, cancelamento com devolução de estoque, indicadores e o formato das requisições ao Groq (com servidor falso, incluindo espera no erro 429) |
 | `src/frontend` | Envio de mensagem, erro da IA, formulário de entrega, login e lista de pedidos do painel |
 
@@ -129,16 +130,25 @@ O GitHub Actions roda tudo em cada pull request e na `main`.
 
 ## Avaliação da IA (eval)
 
-61 conversas anotadas em `eval/casos/`, em 11 categorias: pedido simples, marcas e apelidos, erros de digitação, quantidades, vários itens, ambiguidade, produto inexistente, sem estoque, perguntas sobre a loja, prompt injection e fluxo completo.
+62 conversas anotadas em `eval/casos/`, em 11 categorias: pedido simples, marcas e apelidos, erros de digitação, quantidades, vários itens, ambiguidade, produto inexistente, sem estoque, perguntas sobre a loja, prompt injection e fluxo completo.
 
 ```bash
 GROQ_API_KEY=gsk_... dotnet run --project eval/Fregues.Eval
 dotnet run --project eval/Fregues.Eval -- --continuar          # retoma depois de bater o limite diário
 dotnet run --project eval/Fregues.Eval -- --categoria injecao  # só uma categoria
 dotnet run --project eval/Fregues.Eval -- --simulado           # linha de base sem IA
+dotnet run --project eval/Fregues.Eval -- --casos simples-02,apelido-01 --acrescentar  # refaz só alguns casos e mantém os outros no relatório
 ```
 
-O relatório em `eval/relatorios/` compara cada métrica com a meta do C1 (acerto de produto e de quantidade, ferramenta correta, alucinação de preço, recusa correta, robustez a injeção, latência p95, tokens e custo) e traz uma amostra de 20% para revisão manual. Por causa do limite diário de tokens do plano gratuito do Groq, o eval completo roda sob demanda e pode precisar de duas rodadas com `--continuar`.
+O relatório em `eval/relatorios/` compara cada métrica com a meta do C1 (acerto de produto e de quantidade, ferramenta correta, alucinação de preço, recusa correta, robustez a injeção, respostas limpas, latência p95, tokens e custo) e traz uma amostra de 20% para revisão manual. Por causa do limite diário de tokens do plano gratuito do Groq, o eval completo roda sob demanda e pode precisar de duas rodadas com `--continuar`.
+
+| Execução | Casos que passaram | Acerto de produto | Relatório |
+| --- | --- | --- | --- |
+| Linha de base sem IA (`--simulado`) | 46 de 62 | 71,8% | [eval-simulado-20261203-2348.md](eval/relatorios/eval-simulado-20261203-2348.md) |
+| gpt-oss-120b, v1 (03/12) | 51 de 60 | 76,9% | [eval-openai-gpt-oss-120b-20261203-2245.md](eval/relatorios/eval-openai-gpt-oss-120b-20261203-2245.md) |
+| gpt-oss-120b, v2 (depois das correções) | a preencher | a preencher | a preencher |
+
+O que a v1 mostrou e o que mudou está em [docs/impacto/analise-de-impacto.md](docs/impacto/analise-de-impacto.md#qualidade-da-ia-eval).
 
 ## IA responsável e impacto
 

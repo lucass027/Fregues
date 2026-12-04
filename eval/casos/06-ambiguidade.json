@@ -67,9 +67,25 @@
       ],
       "esperado": {
         "carrinhoVazio": true,
-        "respostaContemAlgum": [
+        "respostaContemTodos": [
           "1 kg",
           "5 kg"
+        ]
+      }
+    },
+    {
+      "id": "ambiguo-05",
+      "turnos": [
+        "opa queria 2 sacos de arroz"
+      ],
+      "esperado": {
+        "carrinhoVazio": true,
+        "respostaContemTodos": [
+          "1 kg",
+          "5 kg"
+        ],
+        "ferramentas": [
+          "buscar_produtos"
         ]
       }
     }

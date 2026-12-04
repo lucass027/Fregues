@@ -16,6 +16,8 @@ public class BuscaProdutosTests
     [InlineData("miojo", "Macarrão Instantâneo")]
     [InlineData("leite de caixinha", "Leite Integral")]
     [InlineData("bananas", "Banana")]
+    [InlineData("sacos de arroz", "Arroz")]
+    [InlineData("saco de lixo", "Saco de Lixo")]
     public void Encontra_produto_por_nome_apelido_ou_com_erro_de_digitacao(string termo, string esperado)
     {
         var resultados = _catalogo.Buscar(termo);
@@ -74,5 +76,29 @@ public class BuscaProdutosTests
     public void Retorna_no_maximo_cinco_resultados()
     {
         Assert.True(_catalogo.Buscar("refri").Count <= 5);
+    }
+
+    [Theory]
+    [InlineData("arroz branco camil 5 kg", "Arroz Branco Tipo 1 Camil 5 kg")]
+    [InlineData("óleo de soja soya", "Óleo de Soja Soya 900 ml")]
+    [InlineData("coca 2 litros", "Refrigerante Cola Coca-Cola 2 L")]
+    [InlineData("cândida ypê", "Água Sanitária Ypê 1 L")]
+    [InlineData("macarao espaguete renata", "Macarrão Espaguete Renata 500 g")]
+    [InlineData("papel igienico neve", "Papel Higiênico Folha Dupla Neve 12 rolos")]
+    [InlineData("leite condensado moça", "Leite Condensado Moça 395 g")]
+    [InlineData("café 3 corações 500g", "Café Torrado e Moído 3 Corações 500 g")]
+    [InlineData("açúcar cristal caravelas", "Açúcar Cristal Caravelas 2 kg")]
+    public void Marca_o_unico_produto_que_cobre_todos_os_termos(string termo, string esperado)
+    {
+        var exatos = _catalogo.Buscar(termo).Where(r => r.CobreTodosOsTermos).ToList();
+
+        Assert.Equal(esperado, Assert.Single(exatos).Produto.Nome);
+    }
+
+    [Fact]
+    public void Termo_generico_cobre_varios_produtos()
+    {
+        Assert.True(_catalogo.Buscar("arroz").Count(r => r.CobreTodosOsTermos) > 1);
+        Assert.True(_catalogo.Buscar("arroz camil").Count(r => r.CobreTodosOsTermos) > 1);
     }
 }

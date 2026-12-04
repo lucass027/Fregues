@@ -26,7 +26,7 @@ export default function Chat() {
   const [erro, setErro] = useState<string | null>(null)
   const [pedido, setPedido] = useState<PedidoCriado | null>(null)
   const [modoSimulado, setModoSimulado] = useState(false)
-  const fimDaConversa = useRef<HTMLDivElement>(null)
+  const listaMensagens = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     api
@@ -39,7 +39,8 @@ export default function Chat() {
   }, [])
 
   useEffect(() => {
-    fimDaConversa.current?.scrollIntoView?.({ behavior: 'smooth' })
+    const lista = listaMensagens.current
+    lista?.scrollTo?.({ top: lista.scrollHeight, behavior: 'smooth' })
   }, [mensagens, carregando, estado])
 
   async function enviar(mensagem: string) {
@@ -75,11 +76,16 @@ export default function Chat() {
   const whatsapp = loja ? `https://wa.me/55${loja.whatsapp.replace(/\D/g, '')}` : null
 
   return (
-    <div className="pagina">
+    <div className="pagina pagina-loja">
       <header className="topo">
         <div>
-          <h1>{loja?.nome ?? 'Mercadinho Bom Preço'}</h1>
+          <h1>{loja?.nome ?? 'Mercado'}</h1>
           <p className="subtitulo">Peça pela conversa e receba em casa</p>
+          {loja && (
+            <p className="endereco">
+              {loja.bairro}, {loja.cidade}
+            </p>
+          )}
         </div>
         {whatsapp && (
           <a className="link-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">
@@ -88,14 +94,13 @@ export default function Chat() {
         )}
       </header>
 
-      <p className="aviso-ia">
-        Você está conversando com um assistente de inteligência artificial da loja. Preços e estoque vêm do sistema da loja.
-      </p>
-      {modoSimulado && <p className="aviso-simulado">Modo de demonstração: as respostas são simuladas, sem IA.</p>}
-
       <main className="conteudo">
         <section className="conversa" aria-label="Conversa">
-          <div className="mensagens" aria-live="polite">
+          <p className="aviso-ia">
+            Você está conversando com um assistente de inteligência artificial da loja. Preços e estoque vêm do sistema da loja.
+          </p>
+          {modoSimulado && <p className="aviso-simulado">Modo de demonstração: as respostas são simuladas, sem IA.</p>}
+          <div className="mensagens" aria-live="polite" ref={listaMensagens}>
             <div className="balao loja">
               Olá! Diga o que você precisa, do jeito que preferir. Por exemplo: "quero 2 arroz de 5 kg e um óleo".
             </div>
@@ -105,7 +110,6 @@ export default function Chat() {
               </div>
             ))}
             {carregando && <div className="balao loja digitando">Consultando a loja...</div>}
-            <div ref={fimDaConversa} />
           </div>
 
           {erro && (
@@ -156,6 +160,13 @@ export default function Chat() {
 
         <Carrinho carrinho={carrinho} />
       </main>
+
+      <footer className="rodape">
+        Foto:{' '}
+        <a href="https://unsplash.com/photos/pile-of-grocery-items-ezeC8-clZSs" target="_blank" rel="noreferrer">
+          Fikri Rasyid, Unsplash
+        </a>
+      </footer>
     </div>
   )
 }

@@ -32,7 +32,8 @@ O classificador Llama Prompt Guard 2, previsto no C1, ficou para depois ([ADR 00
 ## Confiabilidade e alucinação
 
 - Todo valor em R$ da resposta é comparado com os valores devolvidos pelas ferramentas. Se houver valor sem origem, o agente pede uma reescrita ao modelo uma vez; o painel e o eval contam quantos casos foram corrigidos e quantos não.
-- Produto inexistente ou sem estoque: a ferramenta de busca devolve um aviso explícito para o modelo não inventar alternativas, e o eval mede a recusa correta.
+- Produto inexistente ou sem estoque: a ferramenta de busca devolve um aviso explícito e, quando há, `alternativasDisponiveis` da mesma categoria; o modelo só pode sugerir essas, e o eval mede a recusa correta. Na v1 do eval o modelo chegou a sugerir uma marca que não existe; essa regra veio daí.
+- Respostas com texto degenerado (reticências repetidas, caracteres invisíveis, frases em inglês como "Oops") são detectadas no backend e reescritas uma vez; se continuarem quebradas, o cliente vê o resumo do carrinho calculado em C# ou um pedido para repetir. O eval mede isso como "respostas limpas".
 - O cliente sempre vê o carrinho calculado pelo backend ao lado da conversa, então um erro de texto do modelo não muda o que será cobrado.
 
 ## Ética e viés

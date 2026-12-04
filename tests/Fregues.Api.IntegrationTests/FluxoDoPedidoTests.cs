@@ -120,7 +120,7 @@ public class FluxoDoPedidoTests : IClassFixture<FabricaFregues>
     {
         var corpo = await _fabrica.CreateClient().GetFromJsonAsync<JsonElement>("/api/loja");
 
-        Assert.Equal("Mercadinho Bom Preço", corpo.GetProperty("nome").GetString());
+        Assert.Equal("Mercado", corpo.GetProperty("nome").GetString());
         Assert.True(corpo.GetProperty("bairros").GetArrayLength() > 5);
     }
 
