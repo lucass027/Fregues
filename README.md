@@ -63,7 +63,7 @@ Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio 
 | Camada | Tecnologia |
 | --- | --- |
 | Backend | C# / ASP.NET Core 10 (minimal APIs), EF Core |
-| Frontend | React 19 + Vite, servido pela própria API |
+| Frontend | React 19 + Vite, servido pela própria API; fonte Archivo (auto-hospedada) e foto de fundo de [Fikri Rasyid no Unsplash](https://unsplash.com/photos/pile-of-grocery-items-ezeC8-clZSs) (Licença Unsplash) |
 | LLM | Groq — `openai/gpt-oss-120b` com tool calling |
 | Banco | PostgreSQL no Neon (produção) e SQLite (desenvolvimento e testes) |
 | Testes | xUnit, WebApplicationFactory, Vitest, React Testing Library |

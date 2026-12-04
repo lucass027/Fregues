@@ -140,7 +140,8 @@ public class AgenteFreguesTests
 
         var mensagens = llm.Recebidas[0];
         Assert.Equal(PapelMensagem.Sistema, mensagens[0].Papel);
-        Assert.Contains("Mercadinho Bom Preço", mensagens[0].Conteudo);
+        Assert.Contains("Mercado", mensagens[0].Conteudo);
+        Assert.DoesNotContain("{LOJA}", mensagens[0].Conteudo);
         Assert.Equal(PapelMensagem.Sistema, mensagens[1].Papel);
         Assert.Equal(PapelMensagem.Usuario, mensagens[2].Papel);
     }

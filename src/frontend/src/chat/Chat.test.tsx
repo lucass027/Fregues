@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import Chat from './Chat'
 
 const loja = {
-  nome: 'Mercadinho Bom Preço',
+  nome: 'Mercado',
   bairro: 'Jardim da Penha',
   cidade: 'Vitória - ES',
   whatsapp: '(27) 99999-0000',

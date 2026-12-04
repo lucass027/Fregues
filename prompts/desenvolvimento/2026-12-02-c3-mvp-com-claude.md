@@ -87,3 +87,18 @@ O que mudou:
 - quando mais de um produto serve, `buscar_produtos` devolve um aviso que lista as marcas e os tamanhos disponíveis;
 - regra 3 do prompt: não acrescentar à busca marca ou tamanho que o cliente não disse, e mostrar todas as marcas e tamanhos que vieram;
 - o eval ganhou a verificação "resposta completa" (todos os termos, não só um) e o caso `ambiguo-05`; o `ambiguo-04` passou a exigir 1 kg e 5 kg na resposta.
+
+## 03/12/2026 — nova aparência e nome da loja
+
+Prompt usado:
+
+> "Tem como você melhorar o HTML da página e trocar o nome de \"Mercado Bom Preço\" para só \"Mercado\", porém com uma imagem de mercado no fundo bem profissional?"
+
+O que mudou:
+
+- a loja passou a se chamar "Mercado" (`data/seed/loja.json`, título da página e testes);
+- foto de corredor de supermercado ao fundo (Fikri Rasyid, Unsplash, carregada direto do CDN do Unsplash), com um véu verde-escuro para manter o contraste;
+- nome da loja em letra condensada e pesada, como placa de fachada, com a fonte Archivo instalada pelo npm;
+- total do carrinho em etiqueta amarela de preço; aviso de IA dentro do cartão da conversa;
+- a conversa cabe na tela no computador, e no celular as sugestões viram uma linha que desliza para o lado;
+- a rolagem automática passou a mexer só na lista de mensagens, sem empurrar a página.

@@ -1,16 +1,19 @@
 :root {
-  --verde: #1f6f43;
-  --verde-escuro: #154d2f;
-  --verde-claro: #e3f1e8;
-  --creme: #fbf8f1;
-  --texto: #1d1d1b;
-  --texto-suave: #5b5b55;
-  --borda: #d9d4c7;
+  --verde: #17583d;
+  --verde-escuro: #0f3a29;
+  --verde-claro: #e6efe7;
+  --creme: #f3f5f1;
+  --salvia: #edf2ec;
+  --etiqueta: #ffd447;
+  --texto: #17231d;
+  --texto-suave: #55615a;
+  --borda: #d5ddd6;
   --alerta: #8a3b00;
   --alerta-fundo: #fff1e0;
   --erro: #a1121c;
   --erro-fundo: #fde8ea;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --foto-mercado: url('https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=2000&q=70');
+  font-family: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 18px;
   line-height: 1.5;
   color: var(--texto);
@@ -32,7 +35,7 @@ select {
 }
 
 :focus-visible {
-  outline: 3px solid #f0a500;
+  outline: 3px solid var(--verde-escuro);
   outline-offset: 2px;
 }
 
@@ -502,6 +505,184 @@ section td small {
   font-size: 0.9rem;
 }
 
+:root:has(.pagina-loja) {
+  background: var(--verde-escuro);
+}
+
+.pagina-loja {
+  max-width: 1160px;
+  padding: 0 20px 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pagina-loja::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 34, 23, 0.5) 0%, rgba(8, 34, 23, 0.72) 32%, rgba(8, 34, 23, 0.9) 100%),
+    var(--foto-mercado) center 40% / cover no-repeat,
+    var(--verde-escuro);
+}
+
+.pagina-loja .topo {
+  padding: 40px 0 28px;
+  align-items: flex-end;
+  color: #fff;
+}
+
+.pagina-loja .topo h1 {
+  font-size: clamp(3rem, 8vw, 5.25rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pagina-loja .subtitulo {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.endereco {
+  margin: 2px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+}
+
+.pagina-loja .link-whatsapp {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(8, 34, 23, 0.35);
+}
+
+.pagina-loja .link-whatsapp:hover {
+  background: #fff;
+  color: var(--verde-escuro);
+}
+
+.pagina-loja .topo :focus-visible {
+  outline-color: var(--etiqueta);
+}
+
+.pagina-loja .conteudo {
+  flex: 1;
+}
+
+.pagina-loja .conversa,
+.pagina-loja .carrinho {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+.pagina-loja .conversa {
+  padding: 20px;
+}
+
+.pagina-loja .aviso-ia {
+  margin: 0;
+  padding: 0 0 12px;
+  background: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto-suave);
+}
+
+.pagina-loja .aviso-simulado {
+  margin: 0;
+}
+
+.pagina-loja .mensagens {
+  height: max(280px, calc(100vh - 540px));
+  max-height: none;
+}
+
+.pagina-loja .balao {
+  border-radius: 18px;
+}
+
+.pagina-loja .balao.loja {
+  background: var(--salvia);
+  border-bottom-left-radius: 6px;
+}
+
+.pagina-loja .balao.cliente {
+  background: var(--verde);
+  border-bottom-right-radius: 6px;
+}
+
+.pagina-loja .sugestoes button {
+  border-color: var(--borda);
+  color: var(--verde-escuro);
+  font-weight: 500;
+}
+
+.pagina-loja .sugestoes button:hover:not(:disabled) {
+  border-color: var(--verde);
+  background: var(--verde-claro);
+}
+
+.pagina-loja .entrada input {
+  border-radius: 14px;
+}
+
+.pagina-loja .entrada input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--verde);
+}
+
+.pagina-loja .botao-principal:hover:not(:disabled) {
+  background: var(--verde-escuro);
+}
+
+.pagina-loja .carrinho {
+  top: 24px;
+  padding: 20px;
+}
+
+.pagina-loja .carrinho h2 {
+  font-size: 1.35rem;
+  font-stretch: 80%;
+  font-weight: 750;
+}
+
+.item-valor,
+.carrinho dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-loja .carrinho-total {
+  margin-top: 14px;
+  align-items: center;
+  background: var(--etiqueta);
+  color: var(--texto);
+  padding: 10px 16px 10px 28px;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%);
+}
+
+.pagina-loja .carrinho-total dd {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 75%;
+}
+
+.rodape {
+  margin: 20px 0 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rodape a {
+  color: inherit;
+}
+
 @media (max-width: 760px) {
   :root {
     font-size: 17px;
@@ -529,5 +710,39 @@ section td small {
 
   .topo {
     flex-wrap: wrap;
+  }
+
+  .pagina-loja {
+    padding: 0 12px 16px;
+  }
+
+  .pagina-loja::before {
+    --foto-mercado: url('https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=1100&q=70');
+  }
+
+  .pagina-loja .topo {
+    padding: 24px 0 18px;
+  }
+
+  .pagina-loja .conversa {
+    padding: 14px;
+  }
+
+  .pagina-loja .mensagens {
+    height: auto;
+    min-height: 34vh;
+    max-height: 55vh;
+  }
+
+  .pagina-loja .sugestoes {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -14px;
+    padding: 2px 14px;
+    scrollbar-width: none;
+  }
+
+  .pagina-loja .sugestoes button {
+    flex: none;
   }
 }
