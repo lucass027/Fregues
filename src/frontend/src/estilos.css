@@ -300,6 +300,7 @@ select {
 
 .formulario input,
 .formulario select,
+.formulario textarea,
 .login input {
   padding: 12px 14px;
   border: 2px solid var(--borda);
@@ -346,6 +347,94 @@ select {
 
 .pedido-enviado h2 {
   margin-top: 0;
+  color: var(--verde-escuro);
+}
+
+.questionario {
+  margin: 16px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda);
+}
+
+.questionario h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.questionario-instrucao {
+  margin: 0;
+}
+
+.formulario textarea {
+  font: inherit;
+  resize: vertical;
+}
+
+.formulario .escala {
+  display: block;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.escala legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.escala-opcoes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.formulario .escala-opcao {
+  position: relative;
+  font-weight: 700;
+}
+
+.escala-opcao input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.escala-opcao span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.escala-opcao input:checked + span {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+
+.escala-opcao input:focus-visible + span {
+  outline: 3px solid var(--verde-escuro);
+  outline-offset: 2px;
+}
+
+.escala-extremos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.avaliacao-enviada {
+  margin: 16px 0;
+  font-weight: 600;
   color: var(--verde-escuro);
 }
 

@@ -106,6 +106,17 @@ export interface Indicadores {
   alucinacoesCorrigidas: number
   alucinacoesNaoCorrigidas: number
   modelo: string
+  avaliacoes: number
+  susMedio: number | null
+  susMedio60Mais: number | null
+  percentualSemAjuda: number | null
+}
+
+export interface DadosAvaliacao {
+  sessaoId: string
+  respostas: number[]
+  precisouDeAjuda: boolean
+  comentario: string | null
 }
 
 export class ErroApi extends Error {
@@ -155,6 +166,8 @@ export const api = {
     requisitar<RespostaChat>('/api/chat', { method: 'POST', body: JSON.stringify({ sessaoId, mensagem }) }),
   criarPedido: (dados: DadosPedido) =>
     requisitar<PedidoCriado>('/api/pedidos', { method: 'POST', body: JSON.stringify(dados) }),
+  avaliar: (pedidoId: number, dados: DadosAvaliacao) =>
+    requisitar<{ pontuacao: number }>(`/api/pedidos/${pedidoId}/avaliacao`, { method: 'POST', body: JSON.stringify(dados) }),
   entrarNoPainel: (senha: string) =>
     requisitar<{ token: string }>('/api/painel/login', { method: 'POST', body: JSON.stringify({ senha }) }),
   pedidos: (token: string) => requisitar<PedidoPainel[]>('/api/painel/pedidos', {}, token),

@@ -3,6 +3,7 @@ import { api, ErroApi, type Carrinho as CarrinhoDados, type EstadoSessao, type L
 import { formatarMoeda } from '../formatar'
 import Carrinho from './Carrinho'
 import FormularioEntrega from './FormularioEntrega'
+import QuestionarioUso from './QuestionarioUso'
 
 interface Mensagem {
   autor: 'cliente' | 'loja'
@@ -123,6 +124,7 @@ export default function Chat() {
               <h2>Pedido nº {pedido.pedidoId} enviado!</h2>
               <p>Total: {formatarMoeda(pedido.total)}, pago na entrega.</p>
               <p>A loja vai separar seus produtos. A entrega leva em média de 40 a 60 minutos.</p>
+              {sessaoId && <QuestionarioUso pedidoId={pedido.pedidoId} sessaoId={sessaoId} />}
               <button type="button" className="botao-secundario" onClick={() => window.location.reload()}>
                 Fazer outro pedido
               </button>

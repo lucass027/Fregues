@@ -2,6 +2,8 @@
 
 Teste de usabilidade do MVP com voluntários, para medir os indicadores de impacto definidos no C1. Cada sessão leva uns 15 minutos por pessoa.
 
+O teste pode ser presencial (com a ficha de observação abaixo) ou a distância: o voluntário recebe o link e a tarefa por mensagem, faz o pedido no próprio celular e responde a avaliação que o site mostra logo depois do pedido. No teste a distância não há ficha; os dados vêm da avaliação e da aba **Indicadores** do painel.
+
 ## Quem participa
 
 - 5 a 8 voluntários, se possível com pelo menos 2 pessoas de 60 anos ou mais.
@@ -40,20 +42,20 @@ Não explique como usar. Se a pessoa travar por mais de 1 minuto, ajude e anote.
 
 ## Questionário SUS (System Usability Scale)
 
-Logo após a tarefa, peça para responder de 1 (discordo totalmente) a 5 (concordo totalmente):
+O questionário aparece no próprio site, logo depois que o pedido é enviado, e é opcional. A pessoa marca de 1 (discordo totalmente) a 5 (concordo totalmente) para cada frase e diz se precisou de ajuda de alguém. "Sistema" foi trocado por "site", como o SUS permite, e a frase 5 foi escrita de forma mais simples:
 
-1. Eu usaria este sistema com frequência.
-2. Achei o sistema mais complicado do que precisava ser.
-3. Achei o sistema fácil de usar.
-4. Eu precisaria da ajuda de alguém para conseguir usar este sistema.
-5. As funções do sistema estão bem integradas.
-6. Achei o sistema cheio de coisas sem sentido ou contraditórias.
-7. Acho que a maioria das pessoas aprenderia a usar este sistema rapidamente.
-8. Achei o sistema difícil e cansativo de usar.
-9. Me senti seguro usando o sistema.
-10. Precisei aprender muitas coisas antes de conseguir usar o sistema.
+1. Eu usaria este site com frequência.
+2. Achei o site mais complicado do que precisava ser.
+3. Achei o site fácil de usar.
+4. Eu precisaria da ajuda de alguém para conseguir usar este site.
+5. As partes do site funcionam bem juntas.
+6. Achei o site cheio de coisas sem sentido ou contraditórias.
+7. Acho que a maioria das pessoas aprenderia a usar este site rapidamente.
+8. Achei o site difícil e cansativo de usar.
+9. Me senti seguro usando o site.
+10. Precisei aprender muitas coisas antes de conseguir usar este site.
 
-**Cálculo:** nas perguntas ímpares, faça nota − 1; nas pares, 5 − nota. Some os 10 resultados e multiplique por 2,5. A nota vai de 0 a 100; a meta do C1 é 68 ou mais.
+**Cálculo (feito pelo backend):** nas perguntas ímpares, nota − 1; nas pares, 5 − nota. Soma × 2,5, de 0 a 100. A meta do C1 é 68 ou mais. A média geral e a de quem tem 60 anos ou mais aparecem na aba **Indicadores** do painel.
 
 ## Parte do lojista (opcional)
 
@@ -63,5 +65,5 @@ Logo após a tarefa, peça para responder de 1 (discordo totalmente) a 5 (concor
 
 ## Depois do teste
 
-- Os tempos, a taxa de conclusão por faixa de idade e o consumo de tokens ficam na aba **Indicadores** do painel.
+- Os tempos, a taxa de conclusão por faixa de idade, a nota SUS, o percentual sem ajuda e o consumo de tokens ficam na aba **Indicadores** do painel.
 - Passe as fichas e as notas SUS para a [análise de impacto](analise-de-impacto.md).

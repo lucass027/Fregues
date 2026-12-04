@@ -12,12 +12,12 @@ Status: aguardando o teste com usuários. Os campos marcados com "a preencher" s
 | Indicador (C1) | Meta | Como foi medido | Resultado |
 | --- | --- | --- | --- |
 | Tempo para concluir um pedido | Até 3 min para até 10 itens | Painel → Indicadores, "Tempo até o pedido" | a preencher |
-| Pedidos concluídos sem ajuda humana | 80% ou mais | Fichas de observação | a preencher |
+| Pedidos concluídos sem ajuda humana | 80% ou mais | Pergunta "precisou de ajuda?" da avaliação no site (painel → "Fizeram o pedido sem ajuda") e fichas de observação, quando houver | a preencher |
 | Conclusão entre participantes com 60+ | 70% ou mais | Fichas de observação, recorte por faixa | a preencher |
 | Pedidos com preço ou item divergente | 0% | Eval ("preço divergente") e conferência dos pedidos do teste | a preencher |
 | Tempo do lojista por pedido | Redução de 50% ou mais | Cronômetro: atendimento manual simulado × aceite no painel | a preencher |
 | Economia frente ao marketplace | Valor por pedido médio | Painel → "Comissão evitada" (ticket médio × 12% ou 23% − custo de API) | a preencher |
-| Facilidade de uso (SUS) | 68 ou mais | Questionário SUS | a preencher |
+| Facilidade de uso (SUS) | 68 ou mais | Questionário SUS dentro do site, depois do pedido (painel → "Facilidade de uso" e recorte de 60+) | a preencher |
 | Percepção do lojista | Relatos registrados | Entrevista após a demonstração | a preencher |
 
 ## Qualidade da IA (eval)

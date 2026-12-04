@@ -9,6 +9,7 @@ O Freguês trata a IA como intérprete do pedido, não como fonte de verdade: pr
 | Mensagens do chat | Memória do servidor | Sim, para interpretar o pedido | Execução de contrato (art. 7º, V) | Até 3 horas sem atividade; o texto não é gravado no banco |
 | Nome, telefone e endereço | Formulário após a confirmação | Não | Execução de contrato (art. 7º, V) | No banco, junto do pedido |
 | Faixa etária | Campo opcional do formulário | Não | Consentimento (art. 7º, I), só para a pesquisa do projeto | No banco, sem ligação com nome na análise |
+| Avaliação de uso (questionário SUS) | Tela que aparece depois do pedido, opcional | Não | Consentimento (art. 7º, I), só para a pesquisa do projeto | No banco (`avaliacoes`): as 10 notas, se precisou de ajuda, comentário opcional e faixa etária; sem nome nem telefone |
 | Métricas da conversa | Banco (`sessoes`) | Não | Legítimo interesse (art. 7º, IX), para medir qualidade | Contagens, tokens e tempos; sem conteúdo |
 
 Minimização: o sistema não pede CPF nem dados de cartão, e o pagamento é feito na entrega. A tela avisa que os dados de entrega não vão para a IA.

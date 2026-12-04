@@ -25,8 +25,8 @@ Mercadinhos de bairro recebem pedidos de entrega manualmente pelo WhatsApp ou pa
 
 ## O que o MVP faz
 
-- **Cliente:** pede por texto em linguagem livre ("2 arroz de 5 kg e uma coca"), com tolerância a apelidos e erros de digitação; tira dúvidas sobre horário, pagamento e entrega; vê o carrinho calculado pela loja; confirma o resumo; informa os dados de entrega num formulário que não passa pela IA.
-- **Lojista** (`/painel`): recebe os pedidos e muda o status, ajusta o estoque e acompanha os indicadores de impacto (tempo até o pedido, conclusão por faixa de idade, tokens e custo por pedido, comissão evitada, alucinações corrigidas).
+- **Cliente:** pede por texto em linguagem livre ("2 arroz de 5 kg e uma coca"), com tolerância a apelidos e erros de digitação; tira dúvidas sobre horário, pagamento e entrega; vê o carrinho calculado pela loja; confirma o resumo; informa os dados de entrega num formulário que não passa pela IA; depois do pedido, pode responder uma avaliação anônima de facilidade de uso (questionário SUS).
+- **Lojista** (`/painel`): recebe os pedidos e muda o status, ajusta o estoque e acompanha os indicadores de impacto (tempo até o pedido, conclusão por faixa de idade, nota SUS geral e de 60+, pedidos feitos sem ajuda, tokens e custo por pedido, comissão evitada, alucinações corrigidas).
 
 ## Como a IA funciona
 
@@ -115,8 +115,8 @@ Nunca faça commit de chaves ou strings de conexão.
 ## Testes automatizados
 
 ```bash
-dotnet test Fregues.sln           # 135 testes: domínio, agente, cliente do Groq e integração da API
-cd src/frontend && npm test       # 10 testes do chat e do painel
+dotnet test Fregues.sln           # 146 testes: domínio, agente, cliente do Groq e integração da API
+cd src/frontend && npm test       # 12 testes do chat, da avaliação e do painel
 ```
 
 | Projeto | O que cobre |

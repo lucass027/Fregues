@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Fregues.Domain;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,6 +28,7 @@ public static class DadosIniciais
     public static async Task PrepararBancoAsync(FreguesDbContext contexto, CancellationToken cancellationToken = default)
     {
         await contexto.Database.EnsureCreatedAsync(cancellationToken);
+        await CriarTabelaSeFaltarAsync(contexto, "avaliacoes", cancellationToken);
         if (await contexto.Produtos.AnyAsync(cancellationToken))
         {
             return;
@@ -34,5 +36,19 @@ public static class DadosIniciais
 
         contexto.Produtos.AddRange(LerCatalogo());
         await contexto.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task CriarTabelaSeFaltarAsync(FreguesDbContext contexto, string tabela, CancellationToken cancellationToken)
+    {
+        var nome = $"\"?{tabela}\"?";
+        var comandos = contexto.Database.GenerateCreateScript()
+            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Where(c => Regex.IsMatch(c, $@"^CREATE TABLE {nome} \(") || Regex.IsMatch(c, $@"^CREATE (UNIQUE )?INDEX .+ ON {nome} \("))
+            .Select(c => Regex.Replace(c, @"^CREATE (UNIQUE )?(TABLE|INDEX) ", "CREATE $1$2 IF NOT EXISTS "));
+
+        foreach (var comando in comandos)
+        {
+            await contexto.Database.ExecuteSqlRawAsync(comando, cancellationToken);
+        }
     }
 }
