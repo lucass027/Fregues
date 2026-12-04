@@ -29,7 +29,7 @@ Decisões tomadas por mim nas perguntas feitas pela IA antes de começar:
 | Regras de negócio | `src/backend/Fregues.Domain/` | 83 testes unitários |
 | Agente com tool calling e prompt de sistema | `src/backend/Fregues.Agent/` | 31 testes com LLM roteirizado |
 | API, banco e cliente do Groq | `src/backend/Fregues.Api/`, `src/backend/Fregues.Infrastructure/` | 21 testes de integração e teste manual com o modo simulado |
-| Frontend (chat e painel) | `src/frontend/` | 10 testes com Vitest e conferência visual |
+| Frontend (chat e painel) | `src/frontend/` | 12 testes com Vitest e conferência visual |
 | Eval com 62 casos | `eval/` | Execução no modo simulado (linha de base) e com o Groq |
 | Deploy e CI | `Dockerfile`, `render.yaml`, `.github/workflows/ci.yml` | Publicação no Render |
 | Documentação | `README.md`, `docs/` | Leitura e ajustes |
@@ -102,3 +102,17 @@ O que mudou:
 - total do carrinho em etiqueta amarela de preço; aviso de IA dentro do cartão da conversa;
 - a conversa cabe na tela no computador, e no celular as sugestões viram uma linha que desliza para o lado;
 - a rolagem automática passou a mexer só na lista de mensagens, sem empurrar a página.
+
+## 03/12/2026 — questionário SUS dentro do site
+
+Prompt usado, depois de decidir fazer o teste com usuários a distância:
+
+> "Eu preciso criá-lo?" (sobre o questionário SUS), com a opção "Dentro do site" escolhida.
+
+O que mudou:
+
+- depois do pedido enviado, o site mostra as 10 frases do SUS, a pergunta "precisou de ajuda?" e um comentário opcional;
+- `POST /api/pedidos/{id}/avaliacao` grava a avaliação na tabela `avaliacoes` (uma por pedido, só da própria conversa) e calcula a nota no backend (`QuestionarioSus`);
+- a tabela é criada sozinha no banco que já existia no Neon, porque o `EnsureCreated` não cria tabelas novas;
+- o painel mostra a nota SUS média, a de quem tem 60 anos ou mais, o percentual sem ajuda e o número de avaliações;
+- 13 testes novos (domínio, integração e frontend) e roteiro de teste atualizado para o teste a distância.

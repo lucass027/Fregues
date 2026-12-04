@@ -54,6 +54,10 @@ export default function IndicadoresPainel({ token, aoExpirar }: Props) {
     { titulo: 'Ticket médio', valor: moeda(dados.ticketMedio) },
     { titulo: 'Comissão evitada (12%)', valor: moeda(dados.comissaoEvitada12) },
     { titulo: 'Comissão evitada (23%)', valor: moeda(dados.comissaoEvitada23) },
+    { titulo: 'Facilidade de uso (SUS, meta 68)', valor: numero(dados.susMedio) },
+    { titulo: 'SUS de quem tem 60 anos ou mais', valor: numero(dados.susMedio60Mais) },
+    { titulo: 'Fizeram o pedido sem ajuda', valor: numero(dados.percentualSemAjuda, '%') },
+    { titulo: 'Avaliações respondidas', valor: numero(dados.avaliacoes) },
     { titulo: 'Preços inventados corrigidos', valor: `${dados.alucinacoesCorrigidas} corrigidos · ${dados.alucinacoesNaoCorrigidas} não corrigidos` }
   ]
 

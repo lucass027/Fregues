@@ -13,6 +13,7 @@ public class FreguesDbContext : DbContext
     public DbSet<Produto> Produtos => Set<Produto>();
     public DbSet<Pedido> Pedidos => Set<Pedido>();
     public DbSet<RegistroSessao> Sessoes => Set<RegistroSessao>();
+    public DbSet<AvaliacaoUso> Avaliacoes => Set<AvaliacaoUso>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -66,6 +67,17 @@ public class FreguesDbContext : DbContext
             sessao.HasKey(s => s.Id);
             sessao.Property(s => s.FaixaEtaria).HasMaxLength(20);
             sessao.Property(s => s.ModeloLlm).HasMaxLength(60);
+        });
+
+        modelBuilder.Entity<AvaliacaoUso>(avaliacao =>
+        {
+            avaliacao.ToTable("avaliacoes");
+            avaliacao.HasKey(a => a.Id);
+            avaliacao.HasIndex(a => a.PedidoId).IsUnique();
+            avaliacao.Property(a => a.FaixaEtaria).HasMaxLength(20);
+            avaliacao.Property(a => a.Respostas).HasMaxLength(30);
+            avaliacao.Property(a => a.Pontuacao).HasPrecision(5, 1);
+            avaliacao.Property(a => a.Comentario).HasMaxLength(500);
         });
 
         if (Database.IsSqlite())

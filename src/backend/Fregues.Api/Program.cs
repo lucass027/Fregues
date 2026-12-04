@@ -171,6 +171,42 @@ api.MapGet("/pedidos/{id:int}", async (int id, Guid sessaoId, FreguesDbContext c
         : Results.Ok(new { pedido.Id, status = pedido.Status.ToString(), pedido.Total });
 });
 
+api.MapPost("/pedidos/{id:int}/avaliacao", async (int id, RequisicaoAvaliacao requisicao, FreguesDbContext contexto, TimeProvider relogio, CancellationToken ct) =>
+{
+    var pedidoExiste = await contexto.Pedidos.AnyAsync(p => p.Id == id && p.SessaoId == requisicao.SessaoId, ct);
+    if (!pedidoExiste)
+    {
+        return Results.NotFound(new ErroDto("Pedido não encontrado."));
+    }
+
+    var erros = QuestionarioSus.Validar(requisicao.Respostas);
+    if (erros.Count > 0)
+    {
+        return Results.BadRequest(new ErroDto("Avaliação incompleta.", erros));
+    }
+
+    if (await contexto.Avaliacoes.AnyAsync(a => a.PedidoId == id, ct))
+    {
+        return Results.Conflict(new ErroDto("Este pedido já foi avaliado."));
+    }
+
+    var sessao = await contexto.Sessoes.AsNoTracking().FirstOrDefaultAsync(s => s.Id == requisicao.SessaoId, ct);
+    var comentario = requisicao.Comentario?.Trim();
+    var avaliacao = new AvaliacaoUso
+    {
+        PedidoId = id,
+        FaixaEtaria = sessao?.FaixaEtaria,
+        Respostas = string.Join(',', requisicao.Respostas!),
+        Pontuacao = QuestionarioSus.Pontuar(requisicao.Respostas!),
+        PrecisouDeAjuda = requisicao.PrecisouDeAjuda,
+        Comentario = string.IsNullOrEmpty(comentario) ? null : comentario[..Math.Min(comentario.Length, 500)],
+        CriadoEm = relogio.GetUtcNow()
+    };
+    contexto.Avaliacoes.Add(avaliacao);
+    await contexto.SaveChangesAsync(ct);
+    return Results.Created($"/api/pedidos/{id}/avaliacao", new RespostaAvaliacao(avaliacao.Pontuacao));
+});
+
 api.MapPost("/painel/login", (RequisicaoLogin requisicao, AutenticacaoPainel autenticacao) =>
 {
     var token = autenticacao.Entrar(requisicao.Senha ?? string.Empty);

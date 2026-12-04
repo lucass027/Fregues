@@ -29,6 +29,10 @@ public record RequisicaoPedido(
 
 public record RespostaPedido(int PedidoId, decimal Subtotal, decimal TaxaEntrega, decimal Total, string Status);
 
+public record RequisicaoAvaliacao(Guid SessaoId, IReadOnlyList<int>? Respostas, bool PrecisouDeAjuda, string? Comentario);
+
+public record RespostaAvaliacao(decimal Pontuacao);
+
 public record ItemPedidoDto(string Nome, decimal Quantidade, string Unidade, decimal PrecoUnitario, decimal Total);
 
 public record PedidoPainelDto(

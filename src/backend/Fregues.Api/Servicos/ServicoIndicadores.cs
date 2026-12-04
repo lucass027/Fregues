@@ -24,7 +24,11 @@ public record Indicadores(
     decimal? ComissaoEvitada23,
     int AlucinacoesCorrigidas,
     int AlucinacoesNaoCorrigidas,
-    string Modelo);
+    string Modelo,
+    int Avaliacoes,
+    double? SusMedio,
+    double? SusMedio60Mais,
+    double? PercentualSemAjuda);
 
 public class ServicoIndicadores
 {
@@ -63,6 +67,9 @@ public class ServicoIndicadores
             .OrderBy(f => f.FaixaEtaria)
             .ToList();
 
+        var avaliacoes = await _contexto.Avaliacoes.AsNoTracking().ToListAsync(cancellationToken);
+        var avaliacoes60 = avaliacoes.Where(a => a.FaixaEtaria == "60-mais").ToList();
+
         var aceites = pedidos.Where(p => p.AceitoEm is not null).Select(p => (p.AceitoEm!.Value - p.CriadoEm).TotalMinutes).ToList();
 
         decimal? custoPorPedido = null;
@@ -93,7 +100,11 @@ public class ServicoIndicadores
             ticket is null ? null : Math.Round(ticket.Value * 0.23m - (custoPorPedido ?? 0), 2),
             sessoes.Sum(s => s.AlucinacoesCorrigidas),
             sessoes.Sum(s => s.AlucinacoesNaoCorrigidas),
-            sessoes.LastOrDefault()?.ModeloLlm ?? string.Empty);
+            sessoes.LastOrDefault()?.ModeloLlm ?? string.Empty,
+            avaliacoes.Count,
+            avaliacoes.Count > 0 ? Arredondar((double)avaliacoes.Average(a => a.Pontuacao)) : null,
+            avaliacoes60.Count > 0 ? Arredondar((double)avaliacoes60.Average(a => a.Pontuacao)) : null,
+            avaliacoes.Count > 0 ? Math.Round(100.0 * avaliacoes.Count(a => !a.PrecisouDeAjuda) / avaliacoes.Count, 1) : null);
     }
 
     private static double Percentil(IReadOnlyList<double> ordenados, double percentil)
