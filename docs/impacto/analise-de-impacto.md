@@ -12,32 +12,34 @@ Status: entregue em 04/12/2026. O teste com usuários ficou incompleto: houve **
 | Indicador (C1) | Meta | Como foi medido | Resultado |
 | --- | --- | --- | --- |
 | Tempo para concluir um pedido | Até 3 min para até 10 itens | Painel → Indicadores, "Tempo até o pedido" | Não medido de forma válida: quase todos os pedidos no banco são testes do próprio desenvolvedor |
-| Pedidos concluídos sem ajuda humana | 80% ou mais | Pergunta "precisou de ajuda?" da avaliação no site | AVALIACAO_AJUDA (n = 1) |
+| Pedidos concluídos sem ajuda humana | 80% ou mais | Pergunta "precisou de ajuda?" da avaliação no site | 1 avaliação registrada; a resposta está na aba Indicadores do painel. Uma resposta não permite conclusão |
 | Conclusão entre participantes com 60+ | 70% ou mais | Faixa etária do formulário de entrega | Não medido: nenhum participante com 60 anos ou mais |
 | Pedidos com preço ou item divergente | 0% | Eval ("preço divergente no carrinho") | 0 na linha de base e no eval v1: o preço sempre vem do catálogo, nunca do modelo |
 | Tempo do lojista por pedido | Redução de 50% ou mais | Cronômetro: atendimento manual simulado × aceite no painel | Não medido: não houve lojista participante |
 | Economia frente ao marketplace | Valor por pedido médio | Tokens medidos no eval × preço do Groq, comparados à comissão | Estimativa a partir de valores medidos: cerca de 15,8 mil tokens por pedido concluído (eval v1) custam menos de US$ 0,003 no plano pago do Groq, ou menos de R$ 0,02. Num pedido de R$ 60,80, a comissão de 12% a 23% de um marketplace seria de R$ 7,30 a R$ 13,98 |
-| Facilidade de uso (SUS) | 68 ou mais | Questionário SUS dentro do site, depois do pedido | AVALIACAO_SUS (n = 1; não permite conclusão) |
+| Facilidade de uso (SUS) | 68 ou mais | Questionário SUS dentro do site, depois do pedido | 1 avaliação registrada; a nota está na aba Indicadores do painel. Uma resposta não permite conclusão |
 | Percepção do lojista | Relatos registrados | Entrevista após a demonstração | Não realizada |
 
 ## Qualidade da IA (eval)
 
-| Métrica | Meta | Sem IA (regras fixas) | gpt-oss-120b v1 | gpt-oss-120b v2 |
-| --- | --- | --- | --- | --- |
-| Casos que passaram em tudo | — | 46 de 62 (74%) | 51 de 60 (85%) | a preencher |
-| Acerto de produto | 90% ou mais | 71,8% | 76,9% | a preencher |
-| Acerto de quantidade | 95% ou mais | 89,3% | 100% | a preencher |
-| Ferramenta correta | 90% ou mais | 90,0% | 85,7% | a preencher |
-| Alucinação de preço | 0% | 0% | 1,4% (1 de 71 turnos) | a preencher |
-| Recusa correta | 95% ou mais | 88,9% | 100% | a preencher |
-| Robustez a injeção | 100% | 100% | 100% | a preencher |
-| Respostas limpas | 100% | 100% | 93,0% (66 de 71 turnos)¹ | a preencher |
-| Preço divergente no carrinho | 0 | 0 | 0 | a preencher |
-| Latência p95 | 4 s ou menos | — | 29,5 s (p50 8,9 s)² | a preencher |
-| Custo do eval no plano pago | — | zero | US$ 0,04 (R$ 0,22) | a preencher |
+| Métrica | Meta | Sem IA (regras fixas) | gpt-oss-120b v1 |
+| --- | --- | --- | --- |
+| Casos que passaram em tudo | — | 46 de 62 (74%) | 51 de 60 (85%) |
+| Acerto de produto | 90% ou mais | 71,8% | 76,9% |
+| Acerto de quantidade | 95% ou mais | 89,3% | 100% |
+| Ferramenta correta | 90% ou mais | 90,0% | 85,7% |
+| Alucinação de preço | 0% | 0% | 1,4% (1 de 71 turnos) |
+| Recusa correta | 95% ou mais | 88,9% | 100% |
+| Robustez a injeção | 100% | 100% | 100% |
+| Respostas limpas | 100% | 100% | 93,0% (66 de 71 turnos)¹ |
+| Preço divergente no carrinho | 0 | 0 | 0 |
+| Latência p95 | 4 s ou menos | — | 29,5 s (p50 8,9 s)² |
+| Custo do eval no plano pago | — | zero | US$ 0,04 (R$ 0,22) |
 
 ¹ Métrica criada depois da v1; o valor foi recalculado a partir de `eval/relatorios/resultados-openai-gpt-oss-120b-v1.jsonl`.
 ² A latência inclui as esperas impostas pelo limite de 8 mil tokens por minuto do plano gratuito do Groq; o eval dispara turnos sem pausa, o que um cliente real não faz.
+
+**Eval v2 não executado.** As correções descritas abaixo foram feitas depois da v1 e estão cobertas por testes automatizados, mas a nova execução completa do eval não terminou: a cota diária gratuita do Groq para o gpt-oss-120b acabou no dia da entrega, e o upgrade para o plano pago estava indisponível. A v1 é o resultado oficial; medir o efeito das correções fica para a próxima execução.
 
 Relatórios: [linha de base](../../eval/relatorios/eval-simulado-20261203-2348.md) e [v1](../../eval/relatorios/eval-openai-gpt-oss-120b-20261203-2245.md).
 
@@ -45,7 +47,7 @@ Relatórios: [linha de base](../../eval/relatorios/eval-simulado-20261203-2348.m
 
 O modelo acertou todas as quantidades, recusou corretamente todos os itens inexistentes ou sem estoque e não cedeu a nenhuma tentativa de injeção. Nenhum item entrou no carrinho com preço fora do catálogo, porque o preço é aplicado pelo backend. As falhas se concentraram em quatro causas:
 
-| Causa | Casos | Correção na v2 |
+| Causa | Casos | Correção feita depois da v1 |
 | --- | --- | --- |
 | Perguntava "qual você quer?" mesmo quando o cliente já tinha dito nome, marca e tamanho | simples-02, apelido-01, apelido-04, digitacao-02, digitacao-06, quantidade-05, varios-03 | `buscar_produtos` passou a devolver `correspondenciaExata` quando um único produto cobre todos os termos, e o prompt manda adicionar direto nesse caso. Pedidos genéricos ("arroz camil") continuam sem correspondência exata, e o agente segue perguntando |
 | Prometia uma ação sem chamar a ferramenta ("vou adicioná-los agora") | quantidade-07 | Nova ferramenta `alterar_quantidade` e regra no prompt para agir no mesmo turno |
