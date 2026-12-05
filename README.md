@@ -56,7 +56,7 @@ O LLM nunca acessa o banco. Ele só pode pedir ferramentas, que o backend execut
 | `consultar_politicas(pergunta)` | Horário, pagamento, entrega, trocas | Resposta limitada ao trecho recuperado (RAG sobre as políticas) |
 | `confirmar_pedido()` | Fecha o pedido | Exige pedido mínimo, bairro, resumo atualizado num turno anterior e confirmação explícita |
 
-Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio de uma ferramenta; se não veio, o agente pede uma reescrita ao modelo. Respostas com texto degenerado (reticências repetidas, caracteres invisíveis, "Oops") também pedem uma reescrita e nunca chegam ao cliente; se o carrinho mudou no turno, o cliente vê o resumo do carrinho montado em C#. Detalhes em [docs/ia-responsavel.md](docs/ia-responsavel.md) e nas [decisões técnicas](docs/decisoes/).
+Depois de cada resposta, o `VerificadorPrecos` confere se todo valor em R$ veio de uma ferramenta; se não veio, o agente pede uma reescrita ao modelo. Respostas com texto degenerado (reticências repetidas, caracteres invisíveis, "Oops") também pedem uma reescrita e nunca chegam ao cliente; se o carrinho mudou no turno, o cliente vê o resumo do carrinho montado em C#. Se o modelo disser que o pedido foi confirmado sem a ferramenta `confirmar_pedido` ter funcionado, o agente cobra a chamada; se ele insistir, o cliente vê o resumo com o total e a pergunta "Posso fechar o pedido?", e a tela de dados só aparece depois da confirmação real. Detalhes em [docs/ia-responsavel.md](docs/ia-responsavel.md) e nas [decisões técnicas](docs/decisoes/).
 
 ## Stack
 

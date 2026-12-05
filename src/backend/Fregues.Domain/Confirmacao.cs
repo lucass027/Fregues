@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace Fregues.Domain;
 
 public static class Confirmacao
@@ -24,6 +26,7 @@ public static class Confirmacao
             return false;
         }
 
+        texto = Regex.Replace(texto, " nao (quero|preciso|precisa|vou querer|vou precisar|falta|tem)( de)?( mais)? nada ", " ");
         if (Negacoes.Any(n => texto.Contains($" {Texto.Normalizar(n)} ")))
         {
             return false;

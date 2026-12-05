@@ -116,3 +116,19 @@ O que mudou:
 - a tabela é criada sozinha no banco que já existia no Neon, porque o `EnsureCreated` não cria tabelas novas;
 - o painel mostra a nota SUS média, a de quem tem 60 anos ou mais, o percentual sem ajuda e o número de avaliações;
 - 13 testes novos (domínio, integração e frontend) e roteiro de teste atualizado para o teste a distância.
+
+## 04/12/2026 — "pedido confirmado" sem a tela de dados
+
+Prompt usado, depois de testar no deploy:
+
+> "Deu essa mensagem aqui no projeto: 'Pedido confirmado! Em breve a tela será exibida para você inserir seu nome, phone e endereço.' Mas não apareceu a tela."
+
+A tela só aparece quando `confirmar_pedido` funciona. O modelo escreveu a confirmação sem a ferramenta ter funcionado: ou não chamou, ou a ferramenta recusou e ele ignorou o erro.
+
+O que mudou:
+
+- o agente detecta quando a resposta anuncia o pedido como confirmado sem a sessão estar confirmada, cobra a chamada da ferramenta uma vez e, se o modelo insistir, mostra o resumo com o total e pergunta "Posso fechar o pedido?";
+- quando a resposta do modelo traz o total atual do carrinho, isso conta como resumo mostrado, mesmo sem `ver_carrinho`;
+- frases como "sim, não quero mais nada" e "pode fechar, não falta nada" passaram a contar como confirmação (antes o "não" bloqueava);
+- regra 7 do prompt reforçada;
+- 11 testes novos.
