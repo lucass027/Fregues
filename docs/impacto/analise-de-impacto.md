@@ -66,7 +66,7 @@ A comparação com a linha de base mostra onde o LLM ajuda: quantidades por exte
 
 As três falhas têm o mesmo padrão: o modelo responde com segurança sobre algo que o sistema não fez. A resposta que funcionou foi tirar a decisão do modelo e colocá-la em regras do backend, que conferem o que ele diz antes de o cliente ver.
 
-**Custo e disponibilidade.** No dia da entrega, o site passou a recusar mensagens por causa do limite diário do plano gratuito do Groq. Isso mostra que o plano gratuito serve para desenvolvimento, mas não para uma loja de verdade. O plano pago resolve com custo muito baixo: menos de R$ 0,02 por pedido, contra R$ 7 a R$ 14 de comissão num pedido de R$ 60 em marketplace.
+**Custo e disponibilidade.** No dia da entrega, o site passou a recusar mensagens por causa do limite diário do plano gratuito do Groq. O upgrade para o plano pago estava temporariamente indisponível no Groq, então o site passou a usar o gpt-oss-20b, menor e com cota separada; o eval continua sendo o do gpt-oss-120b. Isso mostra que o plano gratuito serve para desenvolvimento, mas não para uma loja de verdade. O plano pago resolve com custo muito baixo: menos de R$ 0,02 por pedido, contra R$ 7 a R$ 14 de comissão num pedido de R$ 60 em marketplace.
 
 **O que muda na próxima versão.**
 - Aplicar o roteiro de teste com 5 a 8 voluntários, com pelo menos dois de 60 anos ou mais, e com um dono de mercadinho real para medir o tempo de atendimento e colher a percepção dele.

@@ -148,6 +148,8 @@ O relatório em `eval/relatorios/` compara cada métrica com a meta do C1 (acert
 | gpt-oss-120b, v1 (03/12) | 51 de 60 | 76,9% | [eval-openai-gpt-oss-120b-20261203-2245.md](eval/relatorios/eval-openai-gpt-oss-120b-20261203-2245.md) |
 | gpt-oss-120b, v2 (depois das correções) | a preencher | a preencher | a preencher |
 
+O eval foi feito com o `openai/gpt-oss-120b`. No dia da entrega (04/12), a cota diária gratuita desse modelo no Groq acabou e o upgrade para o plano pago estava temporariamente indisponível; por isso o site publicado passou a usar o `openai/gpt-oss-20b`, da mesma família e com cota separada (variável `Groq__Modelo` no Render).
+
 O que a v1 mostrou e o que mudou está em [docs/impacto/analise-de-impacto.md](docs/impacto/analise-de-impacto.md#qualidade-da-ia-eval).
 
 ## IA responsável e impacto
