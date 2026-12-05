@@ -1,4 +1,5 @@
 using Fregues.Agent.Ferramentas;
+using Fregues.Agent.Llm;
 
 namespace Fregues.Agent.Tests;
 
@@ -118,5 +119,75 @@ public class ConfirmacaoPedidoTests
 
         Assert.False(resposta.Chamadas[0].Sucesso);
         Assert.Single(sessao.Carrinho.Itens);
+    }
+
+    [Fact]
+    public async Task Cobra_a_ferramenta_quando_o_modelo_diz_que_confirmou_sem_confirmar()
+    {
+        var llm = new LlmRoteirizado();
+        var agente = Apoio.Agente(llm, _catalogo);
+        var sessao = await SessaoComResumoMostrado(agente, llm);
+        llm.Texto("Pedido confirmado! Em breve a tela será exibida para você inserir seu nome.")
+            .Ferramenta(DefinicoesFerramentas.ConfirmarPedido)
+            .Texto("Pedido confirmado! Preencha seus dados na tela.");
+
+        var resposta = await agente.ProcessarAsync(sessao, "sim");
+
+        Assert.Equal(EstadoSessao.AguardandoDadosEntrega, sessao.Estado);
+        Assert.True(resposta.PedidoConfirmado);
+        Assert.Contains(llm.Recebidas[^2], m => m.Papel == PapelMensagem.Sistema && m.Conteudo!.Contains("mas ele não foi"));
+    }
+
+    [Fact]
+    public async Task Mostra_o_resumo_quando_o_modelo_insiste_que_confirmou()
+    {
+        var llm = new LlmRoteirizado();
+        var agente = Apoio.Agente(llm, _catalogo);
+        var sessao = await SessaoComResumoMostrado(agente, llm);
+        llm.Texto("Pedido confirmado!").Texto("Seu pedido foi confirmado.");
+
+        var resposta = await agente.ProcessarAsync(sessao, "quanto tempo demora a entrega?");
+
+        Assert.Equal(EstadoSessao.MontandoPedido, sessao.Estado);
+        Assert.DoesNotContain("confirmado", resposta.Texto);
+        Assert.EndsWith("Posso fechar o pedido? Responda \"sim\" para confirmar.", resposta.Texto);
+        Assert.Contains($"Total: {Moeda.Formatar(sessao.Carrinho.Total)}", resposta.Texto);
+        Assert.Empty(resposta.ValoresSemOrigem);
+
+        llm.Ferramenta(DefinicoesFerramentas.ConfirmarPedido).Texto("Pronto!");
+        await agente.ProcessarAsync(sessao, "sim");
+
+        Assert.Equal(EstadoSessao.AguardandoDadosEntrega, sessao.Estado);
+    }
+
+    [Fact]
+    public async Task Aceita_confirmacao_quando_o_resumo_com_o_total_foi_escrito_sem_ver_carrinho()
+    {
+        var arroz = Apoio.PrimeiroComEstoque(_catalogo, "arroz 5 kg");
+        var llm = new LlmRoteirizado()
+            .Ferramenta(DefinicoesFerramentas.CalcularFrete, new { bairro = "Jardim da Penha" })
+            .Ferramenta(DefinicoesFerramentas.AdicionarItem, new { produto_id = arroz.Id, quantidade = 1 })
+            .Texto("Coloquei o arroz no carrinho.");
+        var agente = Apoio.Agente(llm, _catalogo);
+        var sessao = Apoio.Sessao();
+        await agente.ProcessarAsync(sessao, "um arroz de 5 kg, moro em Jardim da Penha");
+        Assert.False(sessao.ResumoValidoParaConfirmacao);
+
+        llm.Texto($"Total: {Moeda.Formatar(sessao.Carrinho.Total)}. Posso fechar o pedido?");
+        await agente.ProcessarAsync(sessao, "quanto fica tudo?");
+        llm.Ferramenta(DefinicoesFerramentas.ConfirmarPedido).Texto("Pronto!");
+        await agente.ProcessarAsync(sessao, "pode fechar");
+
+        Assert.Equal(EstadoSessao.AguardandoDadosEntrega, sessao.Estado);
+    }
+
+    [Theory]
+    [InlineData("Pedido confirmado! Em breve a tela será exibida.", true)]
+    [InlineData("Seu pedido foi confirmado.", true)]
+    [InlineData("Posso fechar o pedido?", false)]
+    [InlineData("Seu pedido ainda não foi confirmado.", false)]
+    public void Detecta_anuncio_de_confirmacao(string texto, bool anuncia)
+    {
+        Assert.Equal(anuncia, AgenteFregues.AnunciaConfirmacao(texto));
     }
 }

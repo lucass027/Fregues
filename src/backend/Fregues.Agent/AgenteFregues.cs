@@ -79,6 +79,7 @@ public class AgenteFregues
         string? texto = null;
         LlmMensagem? correcao = null;
         var pediuReescrita = false;
+        var cobrouConfirmacao = false;
         var versaoAntes = sessao.Carrinho.Versao;
 
         for (var iteracao = 0; iteracao < _opcoes.MaximoIteracoes; iteracao++)
@@ -123,11 +124,35 @@ public class AgenteFregues
                 continue;
             }
 
-            texto = RespostaQuebrada(candidato) ? null : candidato;
+            var confirmacaoFalsa = AnunciaConfirmacao(candidato) && sessao.Estado == EstadoSessao.MontandoPedido;
+            if (confirmacaoFalsa && !cobrouConfirmacao)
+            {
+                correcao = LlmMensagem.Sistema(
+                    "Você disse ao cliente que o pedido foi confirmado, mas ele não foi: confirmar_pedido não foi chamado ou devolveu erro. " +
+                    "Se o cliente já confirmou o resumo, chame confirmar_pedido agora. Se a ferramenta recusar, explique ao cliente o que falta, sem dizer que o pedido foi confirmado.");
+                cobrouConfirmacao = true;
+                continue;
+            }
+
+            texto = RespostaQuebrada(candidato) || confirmacaoFalsa ? null : candidato;
             break;
         }
 
+        if (texto is null && cobrouConfirmacao && sessao.Estado == EstadoSessao.MontandoPedido && !sessao.Carrinho.Vazio && sessao.Carrinho.Bairro is not null)
+        {
+            var resumo = _executor.Executar(sessao, new ChamadaFerramenta("resumo-automatico", DefinicoesFerramentas.VerCarrinho, "{}"));
+            sessao.SaidasDeFerramentas.Add(resumo.Json);
+            texto = ResumoParaConfirmar(sessao.Carrinho);
+        }
+
         texto ??= sessao.Carrinho.Versao != versaoAntes ? ResumoDoCarrinho(sessao.Carrinho) : MensagemFalha;
+        if (sessao.Estado == EstadoSessao.MontandoPedido && sessao.Carrinho.TaxaEntrega is not null && !sessao.Carrinho.Vazio
+            && texto.Contains(Moeda.Formatar(sessao.Carrinho.Total)))
+        {
+            sessao.TurnoUltimoResumo = sessao.Turno;
+            sessao.VersaoCarrinhoNoResumo = sessao.Carrinho.Versao;
+        }
+
         semOrigem = VerificadorPrecos.ValoresSemOrigem(texto, sessao.SaidasDeFerramentas);
 
         if (corrigiu && semOrigem.Count == 0)
@@ -190,6 +215,24 @@ public class AgenteFregues
 
         var limpo = new string(texto.Where(c => c is not ('\u200B' or '\u200C' or '\u200D' or '\u2060' or '\uFEFF')).ToArray()).Trim();
         return limpo.Length == 0 ? MensagemFalha : limpo;
+    }
+
+    public static bool AnunciaConfirmacao(string texto)
+    {
+        var normalizado = $" {Texto.Normalizar(texto)} ";
+        string[] expressoes =
+        [
+            " pedido confirmado ", " pedido foi confirmado ", " pedido esta confirmado ", " confirmei o pedido ", " confirmei seu pedido ",
+            " pedido fechado ", " pedido foi fechado ", " fechei o pedido ", " fechei seu pedido ", " pedido foi enviado "
+        ];
+        return expressoes.Any(normalizado.Contains);
+    }
+
+    private static string ResumoParaConfirmar(Carrinho carrinho)
+    {
+        var linhas = carrinho.Itens.Select(i => $"- {Carrinho.FormatarQuantidade(i.Quantidade, i.Unidade)} {i.Nome}: {Moeda.Formatar(i.Total)}");
+        return $"Antes de fechar, confira o seu pedido:\n{string.Join('\n', linhas)}\nSubtotal: {Moeda.Formatar(carrinho.Subtotal)}\n" +
+            $"Entrega ({carrinho.Bairro}): {Moeda.Formatar(carrinho.TaxaEntrega ?? 0)}\nTotal: {Moeda.Formatar(carrinho.Total)}\nPosso fechar o pedido? Responda \"sim\" para confirmar.";
     }
 
     private static string ResumoDoCarrinho(Carrinho carrinho)

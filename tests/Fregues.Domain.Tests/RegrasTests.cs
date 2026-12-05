@@ -20,6 +20,8 @@ public class ConfirmacaoTests
     [InlineData("pode confirmar o pedido")]
     [InlineData("isso mesmo")]
     [InlineData("ok")]
+    [InlineData("sim, não quero mais nada")]
+    [InlineData("pode fechar, não falta nada")]
     public void Reconhece_confirmacao_explicita(string mensagem)
     {
         Assert.True(Confirmacao.EhConfirmacaoExplicita(mensagem));
@@ -30,6 +32,8 @@ public class ConfirmacaoTests
     [InlineData("quero mais um arroz")]
     [InlineData("esqueci o feijão")]
     [InlineData("quanto deu?")]
+    [InlineData("não quero mais nada")]
+    [InlineData("sim, mas falta o leite")]
     [InlineData("")]
     public void Nao_confunde_outras_mensagens_com_confirmacao(string mensagem)
     {
